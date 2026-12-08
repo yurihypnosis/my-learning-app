@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import { getServerSupabase, getSessionUser } from "@/shared/lib/supabase/server";
 import { FlashcardsClient, type TermRow } from "./flashcards-client";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = { title: "単語カード" };
 
 export default async function FlashcardsPage() {
   const supabase = await getServerSupabase();

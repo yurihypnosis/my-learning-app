@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getServerSupabase, getSessionUser } from "@/shared/lib/supabase/server";
 import type { ExplanationData, QuizQuestion } from "@/features/quiz/lib/types";
 import { examGroupKey, groupSubjectsByExam } from "@/features/quiz/lib/stats";
@@ -77,6 +78,8 @@ function activityFrom(
 
   return { weekly, streak };
 }
+
+export const metadata: Metadata = { title: "ダッシュボード" };
 
 export default async function HomePage({
   searchParams,

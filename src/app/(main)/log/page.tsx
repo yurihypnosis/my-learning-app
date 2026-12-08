@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getServerSupabase, getSessionUser } from "@/shared/lib/supabase/server";
 import { fetchAllRows } from "@/features/quiz/lib/server-data";
 import { buildDays, calcStreak, shiftKey, type AnswerEvent } from "./build-days";
@@ -11,6 +12,8 @@ function todayJSTKey(): string {
   const jst = new Date(Date.now() + 9 * 60 * 60 * 1000);
   return jst.toISOString().slice(0, 10);
 }
+
+export const metadata: Metadata = { title: "学習ログ" };
 
 export default async function LogPage() {
   const supabase = await getServerSupabase();

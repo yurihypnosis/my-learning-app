@@ -72,8 +72,8 @@ test.describe('login edge cases', { tags: ['auth', 'edge'] }, () => {
     await expect(screen.getByRole('button', 'ログイン')).toBeEnabled();
   });
 
-  test('has the app title in the browser tab', async ({ browser }) => {
-    await expect(browser).toHaveTitle('My Learning App');
+  test('has a page-specific title in the browser tab', async ({ browser }) => {
+    await expect(browser).toHaveTitle('ログイン | My Learning App');
   });
 
   test('stays on the login page after a reload', async ({ browser, screen }) => {
@@ -139,7 +139,7 @@ test.describe('register edge cases', { tags: ['auth', 'edge'] }, () => {
     await expect(screen.getByText(tooShort)).toBeVisible();
   });
 
-  test('has the app title in the browser tab', async ({ browser }) => {
-    await expect(browser).toHaveTitle('My Learning App');
+  test('has a page-specific title in the browser tab', async ({ browser }) => {
+    await expect(browser).toHaveTitle('新規登録 | My Learning App');
   });
 });

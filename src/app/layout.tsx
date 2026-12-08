@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "My Learning App",
+  title: { default: "My Learning App", template: "%s | My Learning App" },
   description: "模試で間違えた問題を反復演習する学習アプリ",
   manifest: "/manifest.webmanifest",
 };

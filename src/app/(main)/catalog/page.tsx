@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import { getServerSupabase, getSessionUser } from "@/shared/lib/supabase/server";
 import { groupSubjectsByExam } from "@/features/quiz/lib/stats";
 import { fetchSubjectStats, toSubjectStats } from "@/features/quiz/lib/server-data";
 import { CatalogClient } from "./catalog-client";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = { title: "問題集一覧" };
 
 export default async function CatalogPage({
   searchParams,
