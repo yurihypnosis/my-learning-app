@@ -31,6 +31,19 @@ test.describe('route guard', { tags: ['guard', 'smoke'] }, () => {
     await expect(browser).toHaveURL('/login');
   });
 
+  // URL の書き方を変えても素通りしない（末尾スラッシュ・大文字・クエリ・深い階層）
+  test.each([
+    { path: '/catalog/', label: 'a trailing slash' },
+    { path: '/Catalog', label: 'a different letter case' },
+    { path: '/catalog?x=1', label: 'a query string' },
+    { path: '/g-kentei/cheatsheet/extra/segments', label: 'extra path segments' },
+  ])('still guards $path ($label)', async ({ path }, { app, screen, browser }) => {
+    await app.open(path);
+
+    await expect(browser).toHaveURL(/\/login(\?.*)?$/);
+    await expect(screen.getByRole('heading', 'My Learning App')).toBeVisible();
+  });
+
   test('keeps the register page reachable without signing in', async ({ app, screen, browser }) => {
     await app.open('/register');
 
