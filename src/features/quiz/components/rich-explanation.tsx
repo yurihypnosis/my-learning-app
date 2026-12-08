@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { type ExplanationData } from "@/features/quiz/lib/types";
+import { sanitizeSvg } from "@/shared/lib/security/sanitize-svg";
 
 // 図（SVG）はドット柄のキャンバスに載せ、クリックでライトボックス拡大できるようにする。
 // 決定木のような細かい図は本文幅だと潰れるため、拡大導線を常に添える。
-function Figure({ svg }: { svg: string }) {
+function Figure({ svg: rawSvg }: { svg: string }) {
   const [zoom, setZoom] = useState(false);
+  // DB 由来の SVG は、許可リストで作り直したものだけを HTML として描画する（スクリプト混入の防止）。
+  const svg = useMemo(() => sanitizeSvg(rawSvg).html, [rawSvg]);
 
   useEffect(() => {
     if (!zoom) return;
