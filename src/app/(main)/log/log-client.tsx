@@ -10,6 +10,7 @@ const SUBJECT_LABELS: Record<string, string> = {
   "istqb-ctal-ta": "ISTQB TA",
   "g-kentei":      "G検定",
   "gcp-pcde":      "Cloud DevOps",
+  "gcp-pmle":      "ML Engineer",
 };
 
 // ヒートマップの5段階。0 は枠だけの空セル、以降は解答数に応じて青が濃くなる。

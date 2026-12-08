@@ -14,6 +14,7 @@ export const EXAM_PASS_LINE: Record<string, number> = {
   "gcp-ace": 0.7,
   "gcp-pca": 0.7,
   "gcp-pcde": 0.7,
+  "gcp-pmle": 0.7,
   "gh-200": 0.7,
   dca: 0.66,
   "ctal-ta": 0.65,
