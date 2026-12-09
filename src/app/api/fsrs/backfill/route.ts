@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/shared/lib/supabase/server";
 import { type Card, gradeFromAnswer, newCard, review } from "@/features/quiz/lib/fsrs";
+import { isCrossSiteRequest } from "@/shared/lib/security/request-guard";
 
 export const dynamic = "force-dynamic";
 
@@ -8,7 +9,10 @@ export const dynamic = "force-dynamic";
 // まとめて再構築する。既存の演習済み問題を一括で FSRS 化するための一回きり操作
 // （冪等：何度実行しても履歴から再計算する）。本人のセッションで実行され、RLS で
 // 自分の行だけを読み書きする。
-export async function POST() {
+export async function POST(req: Request) {
+  if (isCrossSiteRequest(req)) {
+    return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  }
   const supabase = await createServerSupabaseClient();
   const {
     data: { user },
@@ -24,7 +28,8 @@ export async function POST() {
     .order("answered_at", { ascending: true })
     .limit(100000);
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error("[api/fsrs/backfill] read failed:", error.message);
+    return NextResponse.json({ error: "internal error" }, { status: 500 });
   }
 
   // 問題ごとにカードを時系列で再構築

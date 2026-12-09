@@ -20,9 +20,17 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files
+# env
 .env
-.env*.local
+.env.*
+!.env.example
+
+# keys / credentials
+*.key
+*.p12
+service-account*.json
+credentials.json
+.npmrc
 
 # vercel
 .vercel
