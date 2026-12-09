@@ -26,7 +26,7 @@ export function AuthField({ name, label, help, invalid, errorId, inputRef, class
         name={name}
         aria-invalid={invalid || undefined}
         aria-describedby={describedBy}
-        className={`w-full rounded-xl border border-border bg-card2 px-3 py-3 text-sm text-fg outline-none focus:border-primary2 ${className ?? ""}`}
+        className={`w-full rounded-xl border border-border bg-card2 px-3 py-3 text-base text-fg focus:border-primary2 ${className ?? ""}`}
       />
       {help && (
         <p id={helpId} className="mt-1 text-xs text-muted">

@@ -33,7 +33,7 @@ export default function LoginPage() {
   return (
     <div className="rounded-2xl bg-card p-7 shadow-2xl">
       <h1 className="mb-1 text-center text-xl font-extrabold text-slate-100">My Learning App</h1>
-      <p className="mb-6 text-center text-xs text-muted2">ログインして学習を続ける</p>
+      <p className="mb-6 text-center text-xs text-subtle">ログインして学習を続ける</p>
 
       <form onSubmit={onSubmit} className="space-y-3">
         <AuthField
@@ -66,7 +66,7 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-xl bg-gradient-to-br from-primary to-primary2 py-3 text-sm font-bold text-white disabled:opacity-50"
+          className="w-full rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 py-3 text-sm font-bold text-white disabled:opacity-50"
         >
           {loading && <Spinner />}
           {loading ? "ログイン中…" : "ログイン"}
@@ -76,7 +76,7 @@ export default function LoginPage() {
         </div>
       </form>
 
-      <p className="mt-2 text-center text-xs text-muted2">
+      <p className="mt-2 text-center text-xs text-subtle">
         アカウントがない？{" "}
         <Link href="/register" className="-my-3.5 inline-block py-3.5 font-bold text-primary2">
           新規登録

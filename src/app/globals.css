@@ -11,6 +11,8 @@
   --color-fg:       #e8eaf0;
   --color-muted:    #8892a4;
   --color-muted2:   #59627a;
+  /* 読ませる補助文字用。card 上で WCAG 4.5:1 以上（muted2 は 2.76:1 で装飾・無効表示向け） */
+  --color-subtle:   #7d879e;
   --color-primary:  #3b82f6;
   --color-primary2: #60a5fa;
   --color-green:    #22c55e;
@@ -54,6 +56,14 @@
 
 html {
   color-scheme: dark;
+}
+
+/* キーボード操作時のフォーカスを全要素で見えるようにする（マウス操作では出ない） */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-primary2);
+    outline-offset: 2px;
+  }
 }
 
 body {
