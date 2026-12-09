@@ -27,3 +27,5 @@ Yuu 個人の学習アプリ。G検定・統計・Linux・各種資格の図解�
 - 作問共通ルール: `.claude/skills/question-authoring/SKILL.md`
 - 試験別ルール: `.claude/skills/question-authoring-*/SKILL.md`
 - 本番DB書き込み経路: memory の `project_prod_db_write_path.md`
+
+End-to-end tests use e2e; read .claude/skills/e2e/SKILL.md before writing or running one.
