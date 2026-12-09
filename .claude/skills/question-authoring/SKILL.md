@@ -12,6 +12,7 @@ description: この学習アプリの問題集に問題・解説を追加/修正
 | GCP ACE | `question-authoring-gcp-ace` |
 | GCP PCA | `question-authoring-gcp-pca` |
 | GCP PCDE (DevOps) | `question-authoring-gcp-pcde` |
+| GCP PMLE (Machine Learning Engineer) | `question-authoring-gcp-pmle` |
 | Terraform Associate | `question-authoring-terraform` |
 | DCA (Docker) | `question-authoring-dca` |
 | GH-200 (GitHub Actions) | `question-authoring-gh200` |
