@@ -13,7 +13,7 @@ export interface TrendDay {
 
 // 2本とも「率(%)」なので同じ1本の軸に載せられる（軸を2本持つのは誤読のもと）。
 // 青=正答率 / teal=確信あり率。teal は他画面の「確信あり」と同じ色に揃えてある。
-const ACCURACY = "#60a5fa";
+const ACCURACY = "var(--primary2)";
 const SURE = "#14b8a6";
 
 const W = 720;

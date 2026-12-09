@@ -72,7 +72,7 @@ export function OverviewDashboard({ examGroups, streak, weekly, nextExam, lastSt
             {/* 試験区分に依存するカードの代わりに、選択への導線を置く */}
             <div className="card start-card flex flex-col justify-center text-center">
               <div className="goal-illustration">
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--primary2)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 2 2 7l10 5 10-5-10-5z" />
                   <path d="M2 17l10 5 10-5M2 12l10 5 10-5" />
                 </svg>
@@ -138,7 +138,7 @@ export function OverviewDashboard({ examGroups, streak, weekly, nextExam, lastSt
                   <div className="s">{nextExam.examDate.replaceAll("-", "/")}</div>
                 </div>
                 {daysLeft !== null && (
-                  <span className="shrink-0 text-[12px] font-bold text-[#f87171]">
+                  <span className="shrink-0 text-[12px] font-bold text-red">
                     {daysLeft >= 0 ? `残り${daysLeft}日` : "終了"}
                   </span>
                 )}
@@ -150,29 +150,14 @@ export function OverviewDashboard({ examGroups, streak, weekly, nextExam, lastSt
             )}
           </div>
 
-          <div className="card goal-card">
-            <div className="goal-illustration">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 12l4-4 4 4 4-8 6 12" />
-                <circle cx="7" cy="8" r="1.2" fill="#a5b4fc" stroke="none" />
-                <circle cx="11" cy="12" r="1.2" fill="#a5b4fc" stroke="none" />
-              </svg>
-            </div>
-            <h3>学習ロードマップ</h3>
-            <p>フェーズごとのマイルストーンで、いまどこにいるかを確認できます。</p>
-            <button className="btn-primary" onClick={() => router.push("/roadmap")}>
-              ロードマップを見る
-            </button>
-          </div>
-
           <div className="card" style={{ padding: 12 }}>
             <div className="res-list">
               {[
-                { label: "問題集一覧", href: "/catalog", color: "#60a5fa" },
-                { label: "単語カード", href: "/flashcards", color: "#a78bfa" },
-                { label: "学習ログ", href: "/log", color: "#22c55e" },
-                { label: "思考フレーム", href: "/mindset", color: "#f59e0b" },
-                { label: "コードの読み方", href: "/code-tour", color: "#f97316" },
+                { label: "問題集一覧", href: "/catalog", color: "var(--primary2)" },
+                { label: "単語カード", href: "/flashcards", color: "var(--purple)" },
+                { label: "学習ログ", href: "/log", color: "var(--green)" },
+                { label: "思考フレーム", href: "/mindset", color: "var(--amber)" },
+                { label: "コードの読み方", href: "/code-tour", color: "var(--orange)" },
               ].map(({ label, href, color }) => (
                 <button key={href} onClick={() => router.push(href)} className="res-item">
                   <span className="res-tag" style={{ background: color, height: 18 }} />

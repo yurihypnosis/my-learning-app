@@ -46,19 +46,19 @@ export function ExportScreen({
     <div className={wrap}>
       <div className={container}>
         <div className="mb-6 flex items-center justify-between">
-          <h1 className="text-sm font-semibold text-white">書き出し（CSV）</h1>
+          <h1 className="text-sm font-semibold text-fg">書き出し（CSV）</h1>
           <button
             onClick={() => setScreen("menu")}
-            className="text-xs text-[#555e70] transition hover:text-[#8892a4]"
+            className="text-xs text-muted2 transition hover:text-muted"
           >
             ← 戻る
           </button>
         </div>
 
-        <p className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-[#555e70]">
+        <p className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-muted2">
           対象
         </p>
-        <div className="mb-5 flex overflow-hidden rounded-xl border border-[#2a2f3f]">
+        <div className="mb-5 flex overflow-hidden rounded-xl border border-border">
           {MODES.map(({ key, label, count }, i) => {
             const on = csv.exportMode === key;
             return (
@@ -67,9 +67,9 @@ export function ExportScreen({
                 onClick={() => csv.rebuild(key)}
                 className="flex-1 py-2.5 text-xs font-medium transition"
                 style={{
-                  borderRight: i < MODES.length - 1 ? "1px solid #2a2f3f" : "none",
-                  background: on ? "#1a1d27" : "transparent",
-                  color: on ? "#fff" : "#8892a4",
+                  borderRight: i < MODES.length - 1 ? "1px solid var(--border)" : "none",
+                  background: on ? "var(--card)" : "transparent",
+                  color: on ? "#fff" : "var(--muted)",
                 }}
               >
                 {label}
@@ -80,33 +80,33 @@ export function ExportScreen({
         </div>
 
         {csv.exportMode === "weak" && weakCount === 0 && (
-          <div className="mb-5 rounded-xl border border-[#0a2a1a] bg-[#061510] p-4 text-center">
-            <p className="text-sm text-[#22c55e]">苦手問題なし</p>
-            <p className="text-xs text-[#1a5a2a]">習得度 50% 以上の問題のみです</p>
+          <div className="mb-5 rounded-xl border border-green bg-transparent p-4 text-center">
+            <p className="text-sm text-green">苦手問題なし</p>
+            <p className="text-xs text-muted">習得度 50% 以上の問題のみです</p>
           </div>
         )}
 
         <button
           onClick={() => downloadCSV(`${currentSubjectSlug}-${csv.exportMode}.csv`, csv.csvText)}
-          className="mb-2 w-full rounded-xl bg-[#3b82f6] py-3.5 text-sm font-medium text-white transition hover:bg-[#60a5fa]"
+          className="mb-2 w-full rounded-xl bg-primary py-3.5 text-sm font-medium text-accent-ink transition hover:bg-primary2"
         >
           ダウンロード
         </button>
         <button
           onClick={csv.copyToClipboard}
-          className="mb-2 w-full rounded-xl border border-[#2a2f3f] py-3 text-sm text-[#8892a4] transition hover:border-[#3a4050] hover:text-[#c0c8d8]"
+          className="mb-2 w-full rounded-xl border border-border py-3 text-sm text-muted transition hover:border-border2 hover:text-fg"
         >
           クリップボードにコピー
         </button>
         {csv.copyMsg && (
-          <p className="mb-3 text-center text-xs text-[#8892a4]">{csv.copyMsg}</p>
+          <p className="mb-3 text-center text-xs text-muted">{csv.copyMsg}</p>
         )}
 
         <textarea
           readOnly
           value={csv.csvText}
           onFocus={(e) => e.target.select()}
-          className="mb-4 min-h-[180px] w-full resize-y overflow-x-auto rounded-xl border border-[#2a2f3f] bg-[#141720] px-3 py-2.5 font-mono text-[11px] text-[#8892a4]"
+          className="mb-4 min-h-[180px] w-full resize-y overflow-x-auto rounded-xl border border-border bg-card2 px-3 py-2.5 font-mono text-[11px] text-muted"
         />
       </div>
     </div>

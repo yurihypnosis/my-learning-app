@@ -206,140 +206,9 @@ export function MenuScreen({
 
   return (
     <>
-      {/* ---------- サマリ ---------- */}
-      <StatGrid
-        totals={totals}
-        streak={streak}
-        weekAnswers={weekAnswers}
-        firstTrend={isMultiSet ? `${currentGroup?.sets.length ?? 1} セット` : "1 セット"}
-        accuracyTrend={groupStatus.label}
-      />
-
       <div className="content-grid">
         {/* ================= 左カラム ================= */}
         <div className="col-main">
-          {/* 学習アクティビティ + 合格ナビ */}
-          <div className="two-up">
-            <ActivityCard
-              weekly={weekly}
-              sub={`直近7日間の解答数（${examName}）`}
-              onOpenLog={() => router.push("/log")}
-            />
-
-            <div className="card">
-              <div className="card-head">
-                <div>
-                  <div className="card-title">合格ナビ</div>
-                  <div className="card-sub">{goal?.targetName || examName}・本日時点</div>
-                </div>
-                {nav?.chip && (
-                  <span
-                    className="status-pill"
-                    style={{ color: nav.chip.color, background: nav.chip.color + "22" }}
-                  >
-                    {nav.chip.label}
-                  </span>
-                )}
-              </div>
-
-              {nav ? (
-                <div className="gauge-wrap">
-                  <div className="gauge">
-                    <svg viewBox="0 0 120 120">
-                      <circle cx="60" cy="60" r="52" fill="none" stroke="#232838" strokeWidth="12" />
-                      <circle
-                        cx="60"
-                        cy="60"
-                        r="52"
-                        fill="none"
-                        stroke="url(#navGauge)"
-                        strokeWidth="12"
-                        strokeLinecap="round"
-                        strokeDasharray={GAUGE_CIRCUMFERENCE}
-                        strokeDashoffset={GAUGE_CIRCUMFERENCE * (1 - nav.passProbPct / 100)}
-                      />
-                      <defs>
-                        <linearGradient id="navGauge" x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stopColor="#60a5fa" />
-                          <stop offset="100%" stopColor="#22c55e" />
-                        </linearGradient>
-                      </defs>
-                    </svg>
-                    <div className="gauge-center">
-                      <div className="gauge-pct">{nav.passProbPct}%</div>
-                      <div className="gauge-tag">合格確率</div>
-                    </div>
-                  </div>
-                  <div className="gauge-foot">
-                    {nav.hasDate ? (
-                      <>
-                        試験まで{" "}
-                        <b style={{ color: "var(--green)" }}>{nav.daysLeft}日</b> ／ 合格ライン{" "}
-                        {nav.passPct}%
-                      </>
-                    ) : (
-                      <>試験日は未設定 ／ 合格ライン {nav.passPct}%</>
-                    )}
-                  </div>
-                  <div className="mt-3 w-full">
-                    <div className="relative h-1.5 overflow-hidden rounded-full bg-card2">
-                      <div
-                        className="h-full rounded-full transition-all duration-500"
-                        style={{
-                          width: `${nav.scorePct}%`,
-                          background: nav.scoreReached ? "var(--green)" : "var(--primary)",
-                        }}
-                      />
-                      <div
-                        className="absolute -top-0.5 bottom-[-2px] w-px bg-white/70"
-                        style={{ left: `${nav.passPct}%` }}
-                        title={`合格ライン ${nav.passPct}%`}
-                      />
-                    </div>
-                    <p className="mt-2 text-[11px] leading-relaxed text-muted2">
-                      推定得点率 {nav.scorePct}%
-                      {nav.hasDate && ` ／ 試験日の見込み ${nav.projScorePct}%`}
-                    </p>
-                    <div className="mt-2 flex items-center justify-between gap-2">
-                      <p
-                        className="min-w-0 text-[11px]"
-                        style={{ color: nav.scoreReached ? "var(--green)" : "var(--muted)" }}
-                      >
-                        {nav.scoreReached
-                          ? "合格ラインに到達。維持しよう"
-                          : `あと ${Math.max(0, nav.passPct - nav.scorePct)}%` +
-                            (nav.hasDate && nav.neededPerDay > 0
-                              ? ` ・ 1日 ${nav.neededPerDay} 問`
-                              : "")}
-                      </p>
-                      <button
-                        onClick={() => setScreen("goal")}
-                        className="shrink-0 text-[11px] text-muted2 transition hover:text-muted"
-                      >
-                        {nav.hasDate ? "編集" : "試験日を設定"}
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <p className="py-8 text-center text-xs text-muted2">
-                  演習を始めると合格確率を計算します
-                </p>
-              )}
-            </div>
-          </div>
-
-          <TrendCard days={trendDays} todayKey={todayKey} examName={examName} />
-
-          {/* 問題集の進捗（全区分。行クリックでその問題集へ切り替え） */}
-          <ProgressTable
-            examGroups={examGroups}
-            currentSubjectSlug={currentSubjectSlug}
-            now={now}
-            onSelect={switchSubject}
-            onSeeAll={() => router.push("/catalog")}
-          />
-
           {/* 演習を始める */}
           <div className="card start-card">
             <div className="card-head">
@@ -422,7 +291,7 @@ export function MenuScreen({
                       key={i}
                       onClick={() => setFirstTimeCount(n)}
                       className={firstTimeCount === n ? "on" : ""}
-                      style={{ ["--pill-color" as string]: "#60a5fa" }}
+                      style={{ ["--pill-color" as string]: "var(--primary2)" }}
                     >
                       {i === firstTimeCountOptions.length - 1 ? `全部 ${n}` : n}
                     </button>
@@ -457,6 +326,116 @@ export function MenuScreen({
               </p>
             )}
           </div>
+
+          {/* 学習アクティビティ + 合格ナビ */}
+          <div className="two-up">
+            <ActivityCard
+              weekly={weekly}
+              sub={`直近7日間の解答数（${examName}）`}
+              onOpenLog={() => router.push("/log")}
+            />
+
+            <div className="card">
+              <div className="card-head">
+                <div>
+                  <div className="card-title">合格確率</div>
+                  <div className="card-sub">{goal?.targetName || examName}・本日時点</div>
+                </div>
+                {nav?.chip && (
+                  <span
+                    className="status-pill"
+                    style={{ color: nav.chip.color, background: nav.chip.color + "22" }}
+                  >
+                    {nav.chip.label}
+                  </span>
+                )}
+              </div>
+
+              {nav ? (
+                <div className="gauge-wrap">
+                  <div className="pass-num" aria-label={`合格確率 ${nav.passProbPct}%`}>
+                    {nav.passProbPct}
+                    <small>%</small>
+                  </div>
+                  <div className="gauge-foot">
+                    {nav.hasDate ? (
+                      <>
+                        試験まで{" "}
+                        <b style={{ color: "var(--green)" }}>{nav.daysLeft}日</b> ／ 合格ライン{" "}
+                        {nav.passPct}%
+                      </>
+                    ) : (
+                      <>試験日は未設定 ／ 合格ライン {nav.passPct}%</>
+                    )}
+                  </div>
+                  <div className="mt-3 w-full">
+                    <div className="relative h-1.5 overflow-hidden rounded-full bg-card2">
+                      <div
+                        className="h-full rounded-full transition-all duration-500"
+                        style={{
+                          width: `${nav.scorePct}%`,
+                          background: nav.scoreReached ? "var(--green)" : "var(--primary)",
+                        }}
+                      />
+                      <div
+                        className="absolute -top-0.5 bottom-[-2px] w-px bg-fg"
+                        style={{ left: `${nav.passPct}%` }}
+                        title={`合格ライン ${nav.passPct}%`}
+                      />
+                    </div>
+                    <p className="mt-2 text-[11px] leading-relaxed text-muted2">
+                      推定得点率 {nav.scorePct}%
+                      {nav.hasDate && ` ／ 試験日の見込み ${nav.projScorePct}%`}
+                    </p>
+                    <div className="mt-2 flex items-center justify-between gap-2">
+                      <p
+                        className="min-w-0 text-[11px]"
+                        style={{ color: nav.scoreReached ? "var(--green)" : "var(--muted)" }}
+                      >
+                        {nav.scoreReached
+                          ? "合格ラインに到達。維持しよう"
+                          : `あと ${Math.max(0, nav.passPct - nav.scorePct)}%` +
+                            (nav.hasDate && nav.neededPerDay > 0
+                              ? ` ・ 1日 ${nav.neededPerDay} 問`
+                              : "")}
+                      </p>
+                      <button
+                        onClick={() => setScreen("goal")}
+                        className="shrink-0 text-[11px] text-muted2 transition hover:text-muted"
+                      >
+                        {nav.hasDate ? "編集" : "試験日を設定"}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <p className="py-8 text-center text-xs text-muted2">
+                  演習を始めると合格確率を計算します
+                </p>
+              )}
+            </div>
+          </div>
+
+          {/* ---------- サマリ ---------- */}
+      <StatGrid
+        totals={totals}
+        streak={streak}
+        weekAnswers={weekAnswers}
+        firstTrend={isMultiSet ? `${currentGroup?.sets.length ?? 1} セット` : "1 セット"}
+        accuracyTrend={groupStatus.label}
+      />
+
+
+          <TrendCard days={trendDays} todayKey={todayKey} examName={examName} />
+
+          {/* 問題集の進捗（全区分。行クリックでその問題集へ切り替え） */}
+          <ProgressTable
+            examGroups={examGroups}
+            currentSubjectSlug={currentSubjectSlug}
+            now={now}
+            onSelect={switchSubject}
+            onSeeAll={() => router.push("/catalog")}
+          />
 
           {/* 出題設定 */}
           {tuning && (
@@ -494,7 +473,7 @@ export function MenuScreen({
                     >
                       <span
                         className="h-1.5 w-1.5 shrink-0 rounded-full"
-                        style={{ background: on ? c.color : "#343a4a" }}
+                        style={{ background: on ? c.color : "var(--border2)" }}
                       />
                       {c.name}
                       <span className="n">{inCat.length - rest}</span>
@@ -525,7 +504,7 @@ export function MenuScreen({
                     key={i}
                     onClick={() => setCount(n)}
                     className={count === n ? "on" : ""}
-                    style={{ ["--pill-color" as string]: "#60a5fa" }}
+                    style={{ ["--pill-color" as string]: "var(--primary2)" }}
                   >
                     {i === countOptions.length - 1 ? `全部 ${eligible.length}` : n}
                   </button>
@@ -534,7 +513,7 @@ export function MenuScreen({
 
               <p className="section-label">出題モード</p>
               <div className="pill-row mb-1.5 mt-2">
-                {([["shuffle", "シャッフル", "#60a5fa"], ["priority", "弱点優先", "#f87171"]] as const).map(
+                {([["shuffle", "シャッフル", "var(--primary2)"], ["priority", "弱点優先", "var(--red)"]] as const).map(
                   ([m, lbl, col]) => (
                     <button
                       key={m}
@@ -569,7 +548,7 @@ export function MenuScreen({
                       onClick={toggle}
                       aria-label={label}
                       className="relative h-6 w-11 shrink-0 rounded-full transition-colors"
-                      style={{ background: on ? "#3b82f6" : "#262b38" }}
+                      style={{ background: on ? "var(--primary)" : "var(--border)" }}
                     >
                       <span
                         className="absolute top-1 h-4 w-4 rounded-full bg-white shadow transition-all"
@@ -677,7 +656,7 @@ export function MenuScreen({
                         rel="noopener noreferrer"
                         className="group min-w-0 flex-1"
                       >
-                        <div className="t truncate transition group-hover:text-white">
+                        <div className="t truncate transition group-hover:text-fg">
                           {t.label || t.url}
                         </div>
                         <div className="s truncate">{examName}</div>
@@ -686,7 +665,7 @@ export function MenuScreen({
                         <button
                           onClick={() => deleteTextbook(t.id)}
                           aria-label="削除"
-                          className="shrink-0 rounded-md p-1 text-muted2 transition hover:text-[#ef4444]"
+                          className="shrink-0 rounded-md p-1 text-muted2 transition hover:text-red"
                         >
                           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                             <path d="M6 6l12 12M18 6 6 18" />
@@ -731,7 +710,7 @@ export function MenuScreen({
                     value={tbDraft.label}
                     onChange={(e) => setTbDraft((d) => ({ ...d, label: e.target.value }))}
                     placeholder="タイトル（例: 公式ドキュメントまとめ）"
-                    className="mb-2 w-full rounded-lg border border-border bg-card2 px-3 py-2 text-xs text-white outline-none transition-colors placeholder:text-muted2 focus:border-primary"
+                    className="mb-2 w-full rounded-lg border border-border bg-card2 px-3 py-2 text-xs text-fg outline-none transition-colors placeholder:text-muted2 focus:border-primary"
                   />
                   <input
                     type="url"
@@ -741,9 +720,9 @@ export function MenuScreen({
                       if (e.key === "Enter") addTextbook();
                     }}
                     placeholder="https://claude.ai/public/artifacts/..."
-                    className="w-full rounded-lg border border-border bg-card2 px-3 py-2 text-xs text-white outline-none transition-colors placeholder:text-muted2 focus:border-primary"
+                    className="w-full rounded-lg border border-border bg-card2 px-3 py-2 text-xs text-fg outline-none transition-colors placeholder:text-muted2 focus:border-primary"
                   />
-                  {tbError && <p className="mt-1.5 text-[11px] text-[#ef4444]">{tbError}</p>}
+                  {tbError && <p className="mt-1.5 text-[11px] text-red">{tbError}</p>}
                   <button
                     onClick={addTextbook}
                     disabled={!tbDraft.url.trim()}
@@ -754,60 +733,6 @@ export function MenuScreen({
                   </button>
                 </div>
               )}
-            </div>
-          </div>
-
-          <div className="card goal-card">
-            <div className="goal-illustration">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 12l4-4 4 4 4-8 6 12" />
-                <circle cx="7" cy="8" r="1.2" fill="#a5b4fc" stroke="none" />
-                <circle cx="11" cy="12" r="1.2" fill="#a5b4fc" stroke="none" />
-              </svg>
-            </div>
-            <h3>学習ロードマップ</h3>
-            <p>フェーズごとのマイルストーンで、いまどこにいるかを確認できます。</p>
-            <button className="btn-primary" onClick={() => router.push("/roadmap")}>
-              ロードマップを見る
-            </button>
-          </div>
-
-          <div className="card" style={{ padding: 12 }}>
-            <div className="res-list">
-              {[
-                { label: "苦手分析", action: () => setScreen("analysis"), color: "#f87171" },
-                ...(examGroupKey(currentSubjectSlug) === "g-kentei"
-                  ? [
-                      {
-                        label: "G検定チートシート",
-                        action: () => router.push("/g-kentei/cheatsheet"),
-                        color: "#0B5CAB",
-                      },
-                    ]
-                  : []),
-                { label: "単語カード", action: () => router.push("/flashcards"), color: "#a78bfa" },
-                { label: "思考フレーム", action: () => router.push("/mindset"), color: "#22c55e" },
-                { label: "コードの読み方", action: () => router.push("/code-tour"), color: "#f97316" },
-                { label: "書き出し（CSV）", action: () => setScreen("export"), color: "#60a5fa" },
-              ].map(({ label, action, color }) => (
-                <button key={label} onClick={action} className="res-item">
-                  <span className="res-tag" style={{ background: color, height: 18 }} />
-                  <div className="t">{label}</div>
-                  <svg
-                    width="13"
-                    height="13"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="ml-auto shrink-0 text-muted2"
-                  >
-                    <path d="M9 18l6-6-6-6" />
-                  </svg>
-                </button>
-              ))}
             </div>
           </div>
         </div>

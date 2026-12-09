@@ -9,59 +9,6 @@ export interface WeeklyBar {
   correct: number;
 }
 
-export function Ico({ children }: { children: React.ReactNode }) {
-  return (
-    <svg
-      width="17"
-      height="17"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      {children}
-    </svg>
-  );
-}
-
-export function StatCard({
-  icon,
-  color,
-  soft,
-  trend,
-  value,
-  label,
-  pct,
-}: {
-  icon: React.ReactNode;
-  color: string;
-  soft: string;
-  trend: string;
-  value: string;
-  label: string;
-  pct: number;
-}) {
-  return (
-    <div className="stat-card">
-      <div className="stat-top">
-        <div className="stat-icon" style={{ background: soft, color }}>
-          {icon}
-        </div>
-        <span className="stat-trend" style={{ color }}>
-          {trend}
-        </span>
-      </div>
-      <div className="stat-value">{value}</div>
-      <div className="stat-label">{label}</div>
-      <div className="stat-bar">
-        <span style={{ width: `${Math.min(100, Math.max(0, pct))}%`, background: color }} />
-      </div>
-    </div>
-  );
-}
-
 export interface Totals {
   total: number;
   attempted: number;
@@ -69,7 +16,7 @@ export interface Totals {
   correct: number;
 }
 
-/** 4枚のサマリカード。全体ビューでも問題集スコープでも同じ形で使う。 */
+/** 4つの数字を罫線で区切って並べる帯。全体ビューでも問題集スコープでも同じ形で使う。 */
 export function StatGrid({
   totals,
   streak,
@@ -80,71 +27,42 @@ export function StatGrid({
   totals: Totals;
   streak: number;
   weekAnswers: number;
-  // 1枚目・3枚目の右上に出す文言だけ、全体/スコープで意味が変わる。
+  // 1つ目・3つ目の補足だけ、全体/スコープで意味が変わる。
   firstTrend: string;
   accuracyTrend: string;
 }) {
   const accuracy = totals.answers > 0 ? totals.correct / totals.answers : 0;
   const coverage = totals.total > 0 ? totals.attempted / totals.total : 0;
 
+  const items = [
+    { label: "収録されている問題", value: totals.total.toLocaleString(), note: firstTrend },
+    {
+      label: "着手した問題",
+      value: totals.attempted.toLocaleString(),
+      note: `カバー率 ${Math.round(coverage * 100)}%${weekAnswers > 0 ? ` ・ 今週 +${weekAnswers}` : ""}`,
+    },
+    {
+      label: "正答率",
+      value: totals.answers > 0 ? `${Math.round(accuracy * 100)}%` : "—",
+      note: accuracyTrend,
+    },
+    {
+      label: "累計解答数",
+      value: totals.answers.toLocaleString(),
+      note: streak > 0 ? `${streak}日連続` : "今日から",
+    },
+  ];
+
   return (
-    <div className="stat-grid">
-      <StatCard
-        color="var(--orange)"
-        soft="var(--orange-soft)"
-        trend={firstTrend}
-        value={totals.total.toLocaleString()}
-        label="収録されている問題"
-        pct={coverage * 100}
-        icon={
-          <Ico>
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-          </Ico>
-        }
-      />
-      <StatCard
-        color="var(--green)"
-        soft="var(--green-soft)"
-        trend={weekAnswers > 0 ? `+${weekAnswers} 今週` : "今週はまだ"}
-        value={totals.attempted.toLocaleString()}
-        label={`着手した問題（カバー率 ${Math.round(coverage * 100)}%）`}
-        pct={coverage * 100}
-        icon={
-          <Ico>
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-            <path d="M22 4L12 14.01l-3-3" />
-          </Ico>
-        }
-      />
-      <StatCard
-        color="var(--primary2)"
-        soft="var(--primary-soft)"
-        trend={accuracyTrend}
-        value={totals.answers > 0 ? `${Math.round(accuracy * 100)}%` : "—"}
-        label="正答率"
-        pct={accuracy * 100}
-        icon={
-          <Ico>
-            <circle cx="12" cy="8" r="6" />
-            <path d="M9 14l-3 7 6-3 6 3-3-7" />
-          </Ico>
-        }
-      />
-      <StatCard
-        color="var(--purple)"
-        soft="var(--purple-soft)"
-        trend={streak > 0 ? `${streak}日連続` : "今日から"}
-        value={totals.answers.toLocaleString()}
-        label="累計解答数"
-        pct={Math.min(100, (totals.answers / 2000) * 100)}
-        icon={
-          <Ico>
-            <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
-          </Ico>
-        }
-      />
-    </div>
+    <dl className="summary">
+      {items.map((it) => (
+        <div key={it.label}>
+          <dt>{it.label}</dt>
+          <dd>{it.value}</dd>
+          <small>{it.note}</small>
+        </div>
+      ))}
+    </dl>
   );
 }
 
