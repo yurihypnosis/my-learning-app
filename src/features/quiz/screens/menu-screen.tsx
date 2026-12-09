@@ -321,7 +321,7 @@ export function MenuScreen({
             </div>
 
             {eligible.length === 0 && eligibleWithResting.length > 0 && (
-              <p className="mt-2 text-[11px] text-muted2">
+              <p className="mt-2 text-xs text-muted2">
                 いまは全問が休眠中（復習日は先）。それでも復習できます
               </p>
             )}
@@ -383,13 +383,13 @@ export function MenuScreen({
                         title={`合格ライン ${nav.passPct}%`}
                       />
                     </div>
-                    <p className="mt-2 text-[11px] leading-relaxed text-muted2">
+                    <p className="mt-2 text-xs leading-relaxed text-muted2">
                       推定得点率 {nav.scorePct}%
                       {nav.hasDate && ` ／ 試験日の見込み ${nav.projScorePct}%`}
                     </p>
                     <div className="mt-2 flex items-center justify-between gap-2">
                       <p
-                        className="min-w-0 text-[11px]"
+                        className="min-w-0 text-xs"
                         style={{ color: nav.scoreReached ? "var(--green)" : "var(--muted)" }}
                       >
                         {nav.scoreReached
@@ -401,7 +401,7 @@ export function MenuScreen({
                       </p>
                       <button
                         onClick={() => setScreen("goal")}
-                        className="shrink-0 text-[11px] text-muted2 transition hover:text-muted"
+                        className="shrink-0 text-xs text-muted2 transition hover:text-muted"
                       >
                         {nav.hasDate ? "編集" : "試験日を設定"}
                       </button>
@@ -527,7 +527,7 @@ export function MenuScreen({
                   )
                 )}
               </div>
-              <p className="mb-5 text-[11px] text-muted2">3回連続正解は2週間休眠</p>
+              <p className="mb-5 text-xs text-muted2">3回連続正解は2週間休眠</p>
 
               <div className="space-y-2">
                 {(
@@ -620,7 +620,7 @@ export function MenuScreen({
                 </div>
               ))}
             </div>
-            <p className="mt-3 px-0.5 text-[11px] text-muted2">
+            <p className="mt-3 px-0.5 text-xs text-muted2">
               {examDateKey
                 ? `${examDateKey.replaceAll("-", "/")} ${goal?.targetName || examName} 受験予定`
                 : "試験日を設定すると、逆算した1日のノルマが出ます"}
@@ -696,7 +696,7 @@ export function MenuScreen({
                     className="w-full rounded-xl border border-dashed border-border px-3 py-3 text-left transition hover:border-border2"
                   >
                     <p className="text-[12.5px] text-muted">教科書リンクを追加</p>
-                    <p className="text-[10.5px] text-muted2">
+                    <p className="text-xs text-muted2">
                       Claude アーティファクト等の公開ページ URL を貼る
                     </p>
                   </button>
@@ -722,7 +722,7 @@ export function MenuScreen({
                     placeholder="https://claude.ai/public/artifacts/..."
                     className="w-full rounded-lg border border-border bg-card2 px-3 py-2 text-xs text-fg outline-none transition-colors placeholder:text-muted2 focus:border-primary"
                   />
-                  {tbError && <p className="mt-1.5 text-[11px] text-red">{tbError}</p>}
+                  {tbError && <p className="mt-1.5 text-xs text-red">{tbError}</p>}
                   <button
                     onClick={addTextbook}
                     disabled={!tbDraft.url.trim()}

@@ -47,11 +47,11 @@ export function MindsetClient() {
       <div className={container}>
         {/* ── 今日の視点 ── */}
         <div className="mb-8">
-          <p className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-[#555e70]">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-muted2">
             今日の視点
           </p>
           {today === null ? (
-            <div className="h-[150px] animate-pulse rounded-2xl border border-[#2a2f3f] bg-[#151823]" />
+            <div className="h-[150px] animate-pulse rounded-2xl border border-border bg-card2" />
           ) : (
             <TodayCard p={today} />
           )}
@@ -61,7 +61,7 @@ export function MindsetClient() {
         <div className="mb-4 flex flex-wrap gap-1.5">
           {(["all", ...(Object.keys(CATEGORY_META) as MCategory[])] as const).map((key) => {
             const active = filter === key;
-            const color = key === "all" ? "#8892a4" : CATEGORY_META[key].color;
+            const color = key === "all" ? "var(--muted)" : CATEGORY_META[key].color;
             const label = key === "all" ? "すべて" : CATEGORY_META[key].label;
             const count =
               key === "all"
@@ -71,10 +71,10 @@ export function MindsetClient() {
               <button
                 key={key}
                 onClick={() => setFilter(key)}
-                className="rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition"
+                className="rounded-lg border px-2.5 py-1.5 text-xs font-medium transition"
                 style={{
-                  borderColor: active ? color : "#2a2f3f",
-                  color: active ? color : "#8892a4",
+                  borderColor: active ? color : "var(--border)",
+                  color: active ? color : "var(--muted)",
                   background: active ? color + "1a" : "transparent",
                 }}
               >
@@ -98,7 +98,7 @@ export function MindsetClient() {
         </div>
 
         {/* ── 出典の断り書き ── */}
-        <p className="mt-8 border-t border-[#1e222e] pt-4 text-[10px] leading-relaxed text-[#3f4757]">
+        <p className="mt-8 border-t border-border pt-4 text-xs leading-relaxed text-muted2">
           ※印の付いたものを除き、河野玄斗さんが公開している勉強法（逆算・回転数・アウトプット重視など）を
           下敷きに、「この原則ならこう考えるはず」という形で再構成したものです。本人の発言の引用ではありません。
         </p>
@@ -110,7 +110,7 @@ export function MindsetClient() {
 // 由来が違う原則にだけ付く小さな断り。下部の注記と食い違わせないための札。
 function SourceTag({ text }: { text: string }) {
   return (
-    <p className="mt-3 flex items-start gap-1.5 text-[10px] leading-relaxed text-[#555e70]">
+    <p className="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-muted2">
       <span className="mt-px shrink-0 opacity-60">※</span>
       <span>{text}</span>
     </p>
@@ -131,17 +131,17 @@ function TodayCard({ p }: { p: MPrinciple }) {
       />
       <div className="relative">
         <span
-          className="text-[10px] font-semibold uppercase tracking-widest"
+          className="text-xs font-semibold uppercase tracking-widest"
           style={{ color: meta.color }}
         >
           {meta.label}
         </span>
-        <h2 className="mt-2 text-lg font-semibold leading-snug text-white">{p.title}</h2>
-        <p className="mt-2 text-[13px] leading-relaxed text-[#c0c8d8]">{p.essence}</p>
+        <h2 className="mt-2 text-lg font-semibold leading-snug text-fg">{p.title}</h2>
+        <p className="mt-2 text-[13px] leading-relaxed text-fg">{p.essence}</p>
         {p.attribution && <SourceTag text={p.attribution} />}
-        <div className="mt-4 rounded-xl border border-[#2a2f3f] bg-[#0f1117]/60 p-3">
-          <p className="text-[10px] font-semibold tracking-wider text-[#555e70]">今日の一手</p>
-          <p className="mt-1 text-xs leading-relaxed text-[#8892a4]">{p.action}</p>
+        <div className="mt-4 rounded-xl border border-border bg-bg/60 p-3">
+          <p className="text-xs font-semibold tracking-wider text-muted2">今日の一手</p>
+          <p className="mt-1 text-xs leading-relaxed text-muted">{p.action}</p>
         </div>
       </div>
     </div>
@@ -161,8 +161,8 @@ function PrincipleCard({
   const meta = CATEGORY_META[p.category];
   return (
     <div
-      className="overflow-hidden rounded-xl border bg-[#151823] transition-colors"
-      style={{ borderColor: open ? meta.color + "59" : "#2a2f3f" }}
+      className="overflow-hidden rounded-xl border bg-card2 transition-colors"
+      style={{ borderColor: open ? meta.color + "59" : "var(--border)" }}
     >
       <button
         onClick={onToggle}
@@ -174,11 +174,11 @@ function PrincipleCard({
           style={{ background: meta.color }}
         />
         <span className="min-w-0 flex-1">
-          <span className="block text-sm font-medium text-[#e6ebf5]">{p.title}</span>
-          <span className="mt-0.5 block text-xs leading-relaxed text-[#555e70]">{p.essence}</span>
+          <span className="block text-sm font-medium text-fg">{p.title}</span>
+          <span className="mt-0.5 block text-xs leading-relaxed text-muted2">{p.essence}</span>
         </span>
         <span
-          className="mt-0.5 shrink-0 text-[10px] text-[#555e70] transition-transform"
+          className="mt-0.5 shrink-0 text-xs text-muted2 transition-transform"
           style={{ transform: open ? "rotate(180deg)" : "none" }}
         >
           ▾
@@ -186,17 +186,17 @@ function PrincipleCard({
       </button>
 
       {open && (
-        <div className="border-t border-[#1e222e] px-4 py-4">
-          <p className="text-[10px] font-semibold tracking-wider" style={{ color: meta.color }}>
+        <div className="border-t border-border px-4 py-4">
+          <p className="text-xs font-semibold tracking-wider" style={{ color: meta.color }}>
             こう考える
           </p>
-          <p className="mt-1.5 text-[13px] leading-[1.9] text-[#c0c8d8]">{p.think}</p>
+          <p className="mt-1.5 text-[13px] leading-[1.9] text-fg">{p.think}</p>
           {p.attribution && <SourceTag text={p.attribution} />}
 
-          <p className="mt-4 text-[10px] font-semibold tracking-wider text-[#555e70]">
+          <p className="mt-4 text-xs font-semibold tracking-wider text-muted2">
             ユウの場合
           </p>
-          <p className="mt-1.5 text-xs leading-relaxed text-[#8892a4]">{p.action}</p>
+          <p className="mt-1.5 text-xs leading-relaxed text-muted">{p.action}</p>
         </div>
       )}
     </div>

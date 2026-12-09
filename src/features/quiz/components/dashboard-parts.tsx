@@ -216,7 +216,7 @@ export function ProgressTable({
                           }}
                         />
                       </div>
-                      <span className="text-[11.5px] text-muted">
+                      <span className="text-xs text-muted">
                         {g.answers === 0 ? "—" : `${Math.round(g.accuracy * 100)}%`}
                       </span>
                     </div>

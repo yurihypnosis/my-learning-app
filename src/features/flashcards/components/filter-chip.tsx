@@ -14,10 +14,10 @@ export function FilterChip({
   return (
     <button
       onClick={onClick}
-      className="rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition"
+      className="rounded-lg border px-2.5 py-1.5 text-xs font-medium transition"
       style={{
-        borderColor: active ? color : "#2a2f3f",
-        color: active ? color : "#8892a4",
+        borderColor: active ? color : "var(--border)",
+        color: active ? color : "var(--muted)",
         background: active ? color + "1a" : "transparent",
       }}
     >

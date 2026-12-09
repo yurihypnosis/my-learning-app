@@ -78,7 +78,7 @@ export function OverviewDashboard({ examGroups, streak, weekly, nextExam, lastSt
                 </svg>
               </div>
               <div className="card-title">問題集を選ぶ</div>
-              <p className="mx-auto mt-1.5 max-w-[260px] text-[11.5px] leading-relaxed text-muted">
+              <p className="mx-auto mt-1.5 max-w-[260px] text-xs leading-relaxed text-muted">
                 選ぶと、その問題集の合格ナビ・演習・苦手分析が使えるようになります。
               </p>
               <div className="mt-4 flex flex-col gap-2">
@@ -144,7 +144,7 @@ export function OverviewDashboard({ examGroups, streak, weekly, nextExam, lastSt
                 )}
               </button>
             ) : (
-              <p className="text-[11px] text-muted2">
+              <p className="text-xs text-muted2">
                 試験日はまだ設定されていません。問題集を開いて設定できます。
               </p>
             )}
@@ -178,7 +178,7 @@ export function OverviewDashboard({ examGroups, streak, weekly, nextExam, lastSt
                 </button>
               ))}
             </div>
-            <p className="mt-2 px-1 text-[10.5px] leading-relaxed text-muted2">
+            <p className="mt-2 px-1 text-xs leading-relaxed text-muted2">
               苦手分析・書き出しは問題集ごとの機能です。
               {lastStudied && (
                 <>
@@ -197,7 +197,7 @@ export function OverviewDashboard({ examGroups, streak, weekly, nextExam, lastSt
       </div>
 
       {examGroups.length > 0 && (
-        <p className="mt-4 text-[11px] text-muted2">
+        <p className="mt-4 text-xs text-muted2">
           最終学習: {fmtLastStudied(
             examGroups.reduce<string | null>(
               (acc, g) => (g.lastAnsweredAt && (!acc || g.lastAnsweredAt > acc) ? g.lastAnsweredAt : acc),

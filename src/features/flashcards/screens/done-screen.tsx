@@ -19,11 +19,11 @@ export function DoneScreen({ filter, session }: DoneScreenProps) {
       <div className={container}>
         <div className="pt-6 text-center">
           <p className={`mb-4 ${lbl}`}>学習の定着{selCat ? `（${selCat}）` : ""}</p>
-          <div className="text-[52px] font-extralight leading-none tracking-[-0.03em] tabular-nums text-[#e8eaf0]">
+          <div className="text-[52px] font-extralight leading-none tracking-[-0.03em] tabular-nums text-fg">
             {counts.mastered}
-            <span className="font-thin text-[#555e70]"> / {counts.total}</span>
+            <span className="font-thin text-muted2"> / {counts.total}</span>
           </div>
-          <p className="mt-2 text-xs text-[#555e70]">
+          <p className="mt-2 text-xs text-muted2">
             語 定着
             {gained > 0 && (
               <span style={{ color: MASTERED }}> ・ 今回 +{gained}</span>
@@ -35,27 +35,27 @@ export function DoneScreen({ filter, session }: DoneScreenProps) {
               <div className="text-2xl font-light tabular-nums" style={{ color: MASTERED }}>
                 {known}
               </div>
-              <div className="mt-1 text-[11px] text-[#555e70]">覚えていた</div>
+              <div className="mt-1 text-xs text-muted2">覚えていた</div>
             </div>
             <div className="text-center">
               <div className="text-2xl font-light tabular-nums" style={{ color: WEAK }}>
                 {weak}
               </div>
-              <div className="mt-1 text-[11px] text-[#555e70]">あやしい</div>
+              <div className="mt-1 text-xs text-muted2">あやしい</div>
             </div>
           </div>
 
           {weak > 0 && (
             <button
               onClick={() => repeatWeak(counts.mastered)}
-              className="w-full rounded-xl bg-[#3b82f6] py-4 text-sm font-semibold text-white transition hover:bg-[#60a5fa]"
+              className="w-full rounded-xl bg-primary py-4 text-sm font-semibold text-accent-ink transition hover:bg-primary2"
             >
               あやしい {weak} 語をもう一周
             </button>
           )}
           <button
             onClick={backToSetup}
-            className="mt-2.5 w-full rounded-xl border border-[#2a2f3f] py-4 text-sm font-medium text-[#8892a4] transition hover:border-[#3a4050] hover:text-[#e8eaf0]"
+            className="mt-2.5 w-full rounded-xl border border-border py-4 text-sm font-medium text-muted transition hover:border-border2 hover:text-fg"
           >
             メニューに戻る
           </button>

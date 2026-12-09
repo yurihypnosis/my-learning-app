@@ -48,9 +48,9 @@ export function SetupScreen({ filter, onStart }: SetupScreenProps) {
                   onClick={() => switchDeck(d)}
                   className="rounded-full border px-3 py-1.5 text-xs transition"
                   style={{
-                    borderColor: on ? "#3b82f6" : "#2a2f3f",
-                    color: on ? "#60a5fa" : "#555e70",
-                    background: on ? "#0d1f3c" : "transparent",
+                    borderColor: on ? "var(--primary)" : "var(--border)",
+                    color: on ? "var(--primary2)" : "var(--muted2)",
+                    background: on ? "var(--primary-soft)" : "transparent",
                   }}
                 >
                   {d.name}
@@ -67,21 +67,21 @@ export function SetupScreen({ filter, onStart }: SetupScreenProps) {
           </p>
           <div className="flex items-baseline justify-between">
             <div className="flex items-baseline gap-2">
-              <span className="text-[40px] font-extralight leading-none tracking-[-0.03em] tabular-nums text-[#e8eaf0]">
+              <span className="text-[40px] font-extralight leading-none tracking-[-0.03em] tabular-nums text-fg">
                 {counts.mastered}
               </span>
-              <span className="text-sm text-[#555e70]">
+              <span className="text-sm text-muted2">
                 / {counts.total} 定着
               </span>
             </div>
-            <div className="text-right text-[11px] tabular-nums">
+            <div className="text-right text-xs tabular-nums">
               <span style={{ color: WEAK }}>あやしい {counts.weak}</span>
-              <span className="text-[#3a4050]"> · </span>
-              <span className="text-[#555e70]">未学習 {counts.new}</span>
+              <span className="text-border2"> · </span>
+              <span className="text-muted2">未学習 {counts.new}</span>
             </div>
           </div>
           {/* 細い3分割バー */}
-          <div className="mt-3 flex h-1 overflow-hidden rounded-full bg-[#161922]">
+          <div className="mt-3 flex h-1 overflow-hidden rounded-full bg-card2">
             <div
               style={{ width: `${pct(counts.mastered)}%`, background: MASTERED }}
               className="h-full transition-[width] duration-500 motion-reduce:transition-none"
@@ -92,7 +92,7 @@ export function SetupScreen({ filter, onStart }: SetupScreenProps) {
             />
           </div>
           {studied === 0 && (
-            <p className="mt-2 text-[11px] text-[#555e70]">
+            <p className="mt-2 text-xs text-muted2">
               カードをめくって「覚えていた / あやしい」で答えると、ここに定着が積み上がります
             </p>
           )}
@@ -101,7 +101,7 @@ export function SetupScreen({ filter, onStart }: SetupScreenProps) {
         {/* 出す範囲 */}
         <div className="mb-6">
           <p className={`mb-3 ${lbl}`}>出す範囲</p>
-          <div className="flex overflow-hidden rounded-xl border border-[#2a2f3f]">
+          <div className="flex overflow-hidden rounded-xl border border-border">
             {(
               [
                 ["all", "全部", counts.total],
@@ -112,7 +112,7 @@ export function SetupScreen({ filter, onStart }: SetupScreenProps) {
               const on = scope === key;
               const disabled = n === 0 && key !== "all";
               const accent =
-                key === "weak" ? WEAK : key === "new" ? "#8892a4" : "#60a5fa";
+                key === "weak" ? WEAK : key === "new" ? "var(--muted)" : "var(--primary2)";
               return (
                 <button
                   key={key}
@@ -120,13 +120,13 @@ export function SetupScreen({ filter, onStart }: SetupScreenProps) {
                   disabled={disabled}
                   className="flex-1 py-2.5 text-sm transition disabled:opacity-40"
                   style={{
-                    borderRight: i < 2 ? "1px solid #2a2f3f" : "none",
-                    background: on ? "#0d1f3c" : "transparent",
-                    color: on ? accent : "#8892a4",
+                    borderRight: i < 2 ? "1px solid var(--border)" : "none",
+                    background: on ? "var(--primary-soft)" : "transparent",
+                    color: on ? accent : "var(--muted)",
                   }}
                 >
                   {label}
-                  <span className="ml-1 text-[11px] opacity-60 tabular-nums">
+                  <span className="ml-1 text-xs opacity-60 tabular-nums">
                     {n}
                   </span>
                 </button>
@@ -141,7 +141,7 @@ export function SetupScreen({ filter, onStart }: SetupScreenProps) {
           <div className="flex flex-wrap gap-1.5">
             <FilterChip
               label="すべて"
-              color="#8892a4"
+              color="var(--muted)"
               count={deck.cards.length}
               active={selCat === null}
               onClick={() => setSelCat(null)}
@@ -162,7 +162,7 @@ export function SetupScreen({ filter, onStart }: SetupScreenProps) {
         {/* 枚数 */}
         <div className="mb-8">
           <p className={`mb-3 ${lbl}`}>枚数</p>
-          <div className="flex overflow-hidden rounded-xl border border-[#2a2f3f]">
+          <div className="flex overflow-hidden rounded-xl border border-border">
             {[10, 20, 40, 0].map((n, i) => {
               const on = count === n;
               return (
@@ -171,9 +171,9 @@ export function SetupScreen({ filter, onStart }: SetupScreenProps) {
                   onClick={() => setCount(n)}
                   className="flex-1 py-2.5 text-sm transition"
                   style={{
-                    borderRight: i < 3 ? "1px solid #2a2f3f" : "none",
-                    background: on ? "#0d1f3c" : "transparent",
-                    color: on ? "#60a5fa" : "#8892a4",
+                    borderRight: i < 3 ? "1px solid var(--border)" : "none",
+                    background: on ? "var(--primary-soft)" : "transparent",
+                    color: on ? "var(--primary2)" : "var(--muted)",
                   }}
                 >
                   {n === 0 ? "全部" : n}
@@ -186,7 +186,7 @@ export function SetupScreen({ filter, onStart }: SetupScreenProps) {
         <button
           onClick={() => onStart(pool, count, counts.mastered)}
           disabled={pool.length === 0}
-          className="w-full rounded-xl bg-[#3b82f6] py-4 text-sm font-semibold text-white transition hover:bg-[#60a5fa] disabled:bg-[#141720] disabled:text-[#555e70]"
+          className="w-full rounded-xl bg-primary py-4 text-sm font-semibold text-accent-ink transition hover:bg-primary2 disabled:bg-card2 disabled:text-muted2"
         >
           {pool.length === 0
             ? scope === "weak"
@@ -194,7 +194,7 @@ export function SetupScreen({ filter, onStart }: SetupScreenProps) {
               : "出せる語がありません"
             : `はじめる — ${scopeLabel} ${startN} 枚`}
         </button>
-        <p className="mt-2.5 text-center text-xs text-[#555e70]">
+        <p className="mt-2.5 text-center text-xs text-muted2">
           用語を見て意味を思い出す → タップで答え合わせ
         </p>
       </div>

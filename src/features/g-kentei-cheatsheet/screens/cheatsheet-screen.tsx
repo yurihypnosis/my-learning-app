@@ -57,14 +57,14 @@ function TermRow({
 
   return (
     <div className="border-b border-border py-4">
-      <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[.18em] text-muted2">
+      <p className="mb-1.5 text-xs font-semibold uppercase tracking-[.18em] text-muted2">
         {term.categories[0]}
         {term.categories.length > 1 && ` 他${term.categories.length - 1}分野`}
       </p>
       <div className="flex flex-wrap items-baseline gap-x-2">
         <p className="text-[16px] font-medium text-fg">{term.term}</p>
         {term.occurrences > 1 && (
-          <span className="text-[11px] text-muted2">{term.occurrences}問で言及</span>
+          <span className="text-xs text-muted2">{term.occurrences}問で言及</span>
         )}
       </div>
       <p className="mt-1 text-sm leading-6 text-fg/90">{term.definition}</p>
@@ -74,7 +74,7 @@ function TermRow({
           <button
             type="button"
             onClick={() => setShowAlt((v) => !v)}
-            className="text-[11px] font-medium tracking-wide text-primary2 hover:text-primary"
+            className="text-xs font-medium tracking-wide text-primary2 hover:text-primary"
           >
             {showAlt ? "閉じる ▲" : `他の言い方（${term.altDefinitions.length}） ▾`}
           </button>
@@ -92,7 +92,7 @@ function TermRow({
 
       {relatedList.length > 0 && (
         <div className="mt-2.5">
-          <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[.16em] text-muted2">
+          <p className="mb-1.5 text-xs font-semibold uppercase tracking-[.16em] text-muted2">
             似ている概念（クリックで比較）
           </p>
           <div className="flex flex-wrap gap-1.5">
@@ -104,7 +104,7 @@ function TermRow({
                   type="button"
                   onClick={() => setCompareId((v) => (v === id ? null : id))}
                   className={
-                    "rounded-full border px-2.5 py-1 text-[11px] leading-none transition-colors " +
+                    "rounded-full border px-2.5 py-1 text-xs leading-none transition-colors " +
                     (active
                       ? "border-primary/60 text-primary2"
                       : "border-border text-muted hover:border-border2")
@@ -122,13 +122,13 @@ function TermRow({
         <div className="mt-3 rounded-md border border-border bg-card2 p-3">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-muted2">
+              <p className="text-xs font-semibold uppercase tracking-[.16em] text-muted2">
                 {term.term}
               </p>
               <p className="mt-1 text-[13px] leading-6 text-fg/90">{term.definition}</p>
             </div>
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-muted2">
+              <p className="text-xs font-semibold uppercase tracking-[.16em] text-muted2">
                 {compareTarget.term}
               </p>
               <p className="mt-1 text-[13px] leading-6 text-fg/90">{compareTarget.definition}</p>
@@ -151,7 +151,7 @@ function TermRow({
           <button
             type="button"
             onClick={() => setShowExamples((v) => !v)}
-            className="text-[11px] font-medium tracking-wide text-primary2 hover:text-primary"
+            className="text-xs font-medium tracking-wide text-primary2 hover:text-primary"
           >
             {showExamples ? "閉じる ▲" : `出題例（${term.examples.length}） ▾`}
           </button>
@@ -228,7 +228,7 @@ export function CheatsheetScreen({
 
   return (
     <div className="mx-auto max-w-2xl px-4 pb-16 pt-6">
-      <p className="text-[10px] font-semibold uppercase tracking-[.18em] text-muted2">
+      <p className="text-xs font-semibold uppercase tracking-[.18em] text-muted2">
         G検定 用語辞典
       </p>
       <h1 className="mt-1 text-xl font-light tracking-tight text-fg">
@@ -252,7 +252,7 @@ export function CheatsheetScreen({
                 type="button"
                 onClick={() => toggleCategory(c)}
                 className={
-                  "rounded-full border px-2.5 py-1 text-[11px] leading-none transition-colors " +
+                  "rounded-full border px-2.5 py-1 text-xs leading-none transition-colors " +
                   (active
                     ? "border-primary/60 text-primary2"
                     : "border-border text-muted hover:border-border2")
@@ -263,7 +263,7 @@ export function CheatsheetScreen({
             );
           })}
         </div>
-        <p className="mt-2 text-[11px] text-muted2">{filtered.length}件</p>
+        <p className="mt-2 text-xs text-muted2">{filtered.length}件</p>
       </div>
 
       <div>
