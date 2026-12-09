@@ -42,15 +42,15 @@ function fmtExamDate(dateStr: string): string {
 }
 
 const daysColor = (days: number | null): string =>
-  days === null ? "#8892a4" : days <= 14 ? "#ef4444" : days <= 45 ? "#f59e0b" : "#3b82f6";
+  days === null ? "var(--muted)" : days <= 14 ? "var(--red)" : days <= 45 ? "var(--amber)" : "var(--primary)";
 
 const STATUS_META: Record<RStatus, { label: string; color: string }> = {
-  done: { label: "完了", color: "#22c55e" },
-  current: { label: "現在", color: "#3b82f6" },
-  future: { label: "予定", color: "#555e70" },
+  done: { label: "完了", color: "var(--green)" },
+  current: { label: "現在", color: "var(--primary)" },
+  future: { label: "予定", color: "var(--muted2)" },
 };
 
-const passColor = (p: number) => (p >= 70 ? "#22c55e" : p >= 50 ? "#f59e0b" : "#ef4444");
+const passColor = (p: number) => (p >= 70 ? "var(--green)" : p >= 50 ? "var(--amber)" : "var(--red)");
 
 export function RoadmapClient({ acePassProb, userId, initialDoc, examGoals }: Props) {
   const wrap = "flex flex-col items-center pb-16";
@@ -162,27 +162,27 @@ export function RoadmapClient({ acePassProb, userId, initialDoc, examGoals }: Pr
   // ── 編集画面 ──
   if (screen === "edit") {
     const iconBtn =
-      "flex h-6 w-6 items-center justify-center rounded-md border border-[#2a2f3f] text-[11px] text-[#8892a4] transition hover:border-[#3a4050] hover:text-white disabled:opacity-30";
+      "flex h-6 w-6 items-center justify-center rounded-md border border-border text-xs text-muted transition hover:border-border2 hover:text-fg disabled:opacity-30";
     const field =
-      "w-full rounded-lg border border-[#2a2f3f] bg-[#0f1117] px-2.5 py-1.5 text-xs text-white outline-none focus:border-[#3b82f6] transition-colors";
+      "w-full rounded-lg border border-border bg-bg px-2.5 py-1.5 text-xs text-fg outline-none focus:border-primary transition-colors";
 
     return (
       <div className={wrap}>
         <div className={container}>
           <div className="mb-1 flex items-center justify-between">
-            <h1 className="text-base font-semibold text-white">ロードマップ編集</h1>
+            <h1 className="text-base font-semibold text-fg">ロードマップ編集</h1>
             <button
               onClick={() => setScreen("view")}
-              className="rounded-lg bg-[#3b82f6] px-3 py-1.5 text-xs font-medium text-white transition hover:bg-[#60a5fa]"
+              className="rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-accent-ink transition hover:bg-primary2"
             >
               完了
             </button>
           </div>
-          <p className="mb-5 text-[11px] text-[#555e70]">変更は自動保存されます</p>
+          <p className="mb-5 text-xs text-muted2">変更は自動保存されます</p>
 
           <div className="space-y-4">
             {doc.phases.map((ph, pi) => (
-              <div key={ph.id} className="rounded-xl border border-[#2a2f3f] bg-[#141720] p-3.5">
+              <div key={ph.id} className="rounded-xl border border-border bg-card2 p-3.5">
                 <div className="mb-2 flex items-center gap-2">
                   <input
                     className={field + " flex-1"}
@@ -194,7 +194,7 @@ export function RoadmapClient({ acePassProb, userId, initialDoc, examGoals }: Pr
                     <button className={iconBtn} disabled={pi === 0} onClick={() => movePhase(pi, -1)}>↑</button>
                     <button className={iconBtn} disabled={pi === doc.phases.length - 1} onClick={() => movePhase(pi, 1)}>↓</button>
                     <button
-                      className="flex h-6 w-6 items-center justify-center rounded-md border border-[#2a1010] text-[11px] text-[#ef4444] transition hover:border-[#3f1515]"
+                      className="flex h-6 w-6 items-center justify-center rounded-md border border-red text-[12px] text-red transition hover:bg-red-soft"
                       onClick={() => deletePhase(pi)}
                     >
                       🗑
@@ -220,10 +220,10 @@ export function RoadmapClient({ acePassProb, userId, initialDoc, examGoals }: Pr
                       <button
                         key={st}
                         onClick={() => patchPhase(pi, { status: st })}
-                        className="rounded-lg border px-2 py-1.5 text-[11px] font-medium transition"
+                        className="rounded-lg border px-2 py-1.5 text-xs font-medium transition"
                         style={{
-                          borderColor: ph.status === st ? STATUS_META[st].color : "#2a2f3f",
-                          color: ph.status === st ? STATUS_META[st].color : "#8892a4",
+                          borderColor: ph.status === st ? STATUS_META[st].color : "var(--border)",
+                          color: ph.status === st ? STATUS_META[st].color : "var(--muted)",
                           background: ph.status === st ? STATUS_META[st].color + "1a" : "transparent",
                         }}
                       >
@@ -241,15 +241,15 @@ export function RoadmapClient({ acePassProb, userId, initialDoc, examGoals }: Pr
 
                 <div className="space-y-2">
                   {ph.items.map((it, ii) => (
-                    <div key={it.id} className="rounded-lg border border-[#2a2f3f] bg-[#0f1117] p-2.5">
+                    <div key={it.id} className="rounded-lg border border-border bg-bg p-2.5">
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => patchItem(pi, ii, { done: !it.done })}
-                          className="flex h-4 w-4 shrink-0 items-center justify-center rounded-[5px] border text-[10px] font-bold"
+                          className="flex h-4 w-4 shrink-0 items-center justify-center rounded-[5px] border text-xs font-bold"
                           style={{
-                            background: it.done ? "#22c55e" : "transparent",
-                            borderColor: it.done ? "#22c55e" : "#3a4050",
-                            color: "#0f1117",
+                            background: it.done ? "var(--green)" : "transparent",
+                            borderColor: it.done ? "var(--green)" : "var(--border2)",
+                            color: "var(--bg)",
                           }}
                           aria-label="完了"
                         >
@@ -265,7 +265,7 @@ export function RoadmapClient({ acePassProb, userId, initialDoc, examGoals }: Pr
                           <button className={iconBtn} disabled={ii === 0} onClick={() => moveItem(pi, ii, -1)}>↑</button>
                           <button className={iconBtn} disabled={ii === ph.items.length - 1} onClick={() => moveItem(pi, ii, 1)}>↓</button>
                           <button
-                            className="flex h-6 w-6 items-center justify-center rounded-md border border-[#2a1010] text-[11px] text-[#ef4444] transition hover:border-[#3f1515]"
+                            className="flex h-6 w-6 items-center justify-center rounded-md border border-red text-[12px] text-red transition hover:bg-red-soft"
                             onClick={() => deleteItem(pi, ii)}
                           >
                             ✕
@@ -282,7 +282,7 @@ export function RoadmapClient({ acePassProb, userId, initialDoc, examGoals }: Pr
                   ))}
                   <button
                     onClick={() => addItem(pi)}
-                    className="w-full rounded-lg border border-dashed border-[#2a2f3f] py-2 text-[11px] text-[#8892a4] transition hover:border-[#3a4050] hover:text-white"
+                    className="w-full rounded-lg border border-dashed border-border py-2 text-xs text-muted transition hover:border-border2 hover:text-fg"
                   >
                     + 項目を追加
                   </button>
@@ -292,7 +292,7 @@ export function RoadmapClient({ acePassProb, userId, initialDoc, examGoals }: Pr
 
             <button
               onClick={addPhase}
-              className="w-full rounded-xl border border-dashed border-[#2a2f3f] py-3 text-xs text-[#8892a4] transition hover:border-[#3a4050] hover:text-white"
+              className="w-full rounded-xl border border-dashed border-border py-3 text-xs text-muted transition hover:border-border2 hover:text-fg"
             >
               + フェーズを追加
             </button>
@@ -315,7 +315,7 @@ export function RoadmapClient({ acePassProb, userId, initialDoc, examGoals }: Pr
         {/* 試験日サマリ（user_exam_goals） */}
         {sortedGoals.length > 0 && (
           <div className="mb-8">
-            <p className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-[#555e70]">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-muted2">
               試験日
             </p>
             <div className="space-y-2">
@@ -325,11 +325,11 @@ export function RoadmapClient({ acePassProb, userId, initialDoc, examGoals }: Pr
                 return (
                   <div
                     key={g.examKey}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-[#2a2f3f] bg-[#141720] px-3.5 py-3"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card2 px-3.5 py-3"
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-medium text-[#c0c8d8]">{g.targetName}</p>
-                      <p className="text-[11px] text-[#555e70]">{fmtExamDate(g.examDate)}</p>
+                      <p className="truncate text-xs font-medium text-fg">{g.targetName}</p>
+                      <p className="text-xs text-muted2">{fmtExamDate(g.examDate)}</p>
                     </div>
                     <div className="shrink-0 text-right">
                       <p className="text-sm font-bold tabular-nums" style={{ color: col }}>
@@ -350,7 +350,7 @@ export function RoadmapClient({ acePassProb, userId, initialDoc, examGoals }: Pr
         )}
 
         {doc.phases.length === 0 && (
-          <p className="mb-6 rounded-xl border border-dashed border-[#2a2f3f] py-8 text-center text-xs text-[#555e70]">
+          <p className="mb-6 rounded-xl border border-dashed border-border py-8 text-center text-xs text-muted2">
             まだフェーズがありません。「⚙ 編集」から追加してください。
           </p>
         )}
@@ -362,7 +362,7 @@ export function RoadmapClient({ acePassProb, userId, initialDoc, examGoals }: Pr
             const isCurrent = ph.status === "current";
             const isFuture = ph.status === "future";
             const dotColor = STATUS_META[ph.status].color;
-            const dotBorder = isCurrent ? "2px solid #3b82f6" : isDonePhase ? "none" : "1px solid #2a2f3f";
+            const dotBorder = isCurrent ? "2px solid var(--primary)" : isDonePhase ? "none" : "1px solid var(--border)";
 
             return (
               <div key={ph.id} className="relative">
@@ -371,24 +371,19 @@ export function RoadmapClient({ acePassProb, userId, initialDoc, examGoals }: Pr
                     className="absolute left-[-19px] top-7 w-px"
                     style={{
                       height: "calc(100% - 12px)",
-                      background: isDonePhase
-                        ? "linear-gradient(to bottom, #22c55e33, #22c55e11)"
-                        : isCurrent
-                          ? "linear-gradient(to bottom, #3b82f633, #1a1d27)"
-                          : "#2a2f3f",
+                      background: isDonePhase ? "var(--green)" : isCurrent ? "var(--primary)" : "var(--border)",
                     }}
                   />
                 )}
 
                 <div
-                  className="absolute flex h-6 w-6 items-center justify-center rounded-full text-[9px] font-bold"
+                  className="absolute flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold"
                   style={{
                     left: "-31px",
                     top: "2px",
-                    background: isFuture ? "#2a2f3f" : dotColor,
+                    background: isFuture ? "var(--border)" : dotColor,
                     border: dotBorder,
-                    boxShadow: isCurrent ? "0 0 12px #3b82f644" : "none",
-                    color: isFuture ? "#555e70" : "#fff",
+                                        color: isFuture ? "var(--muted2)" : "var(--accent-ink)",
                   }}
                 >
                   {isDonePhase ? "✓" : String(ph.id).slice(0, 1).toUpperCase()}
@@ -397,23 +392,23 @@ export function RoadmapClient({ acePassProb, userId, initialDoc, examGoals }: Pr
                 <div
                   className="mb-5 rounded-xl border p-4 transition-opacity"
                   style={{
-                    borderColor: isCurrent ? "#1e3a6e" : "#2a2f3f",
-                    background: isCurrent ? "#0a1628" : "#141720",
+                    borderColor: isCurrent ? "var(--primary)" : "var(--border)",
+                    background: "var(--card2)",
                     opacity: isFuture ? 0.6 : 1,
                   }}
                 >
                   <div className="mb-1 flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <span
-                        className="text-[10px] font-semibold uppercase tracking-wider"
+                        className="text-xs font-semibold uppercase tracking-wider"
                         style={{ color: dotColor }}
                       >
                         {ph.label}
                       </span>
-                      {ph.period && <span className="text-[10px] text-[#555e70]">{ph.period}</span>}
+                      {ph.period && <span className="text-xs text-muted2">{ph.period}</span>}
                     </div>
                     {isCurrent && (
-                      <span className="rounded-full border border-[#1e3a6e] bg-[#0d1f3c] px-2 py-0.5 text-[9px] font-semibold text-[#3b82f6]">
+                      <span className="rounded-full border border-primary px-2 py-0.5 text-[12px] text-primary">
                         現在地
                       </span>
                     )}
@@ -421,11 +416,11 @@ export function RoadmapClient({ acePassProb, userId, initialDoc, examGoals }: Pr
 
                   <p
                     className="mb-1 text-sm font-medium"
-                    style={{ color: isFuture ? "#8892a4" : "#e8eaf0" }}
+                    style={{ color: isFuture ? "var(--muted)" : "var(--fg)" }}
                   >
                     {ph.title}
                   </p>
-                  {ph.subtitle && <p className="mb-3 text-xs text-[#8892a4]">{ph.subtitle}</p>}
+                  {ph.subtitle && <p className="mb-3 text-xs text-muted">{ph.subtitle}</p>}
 
                   {ph.items.length > 0 && (
                     <div className="mt-3 space-y-2">
@@ -434,14 +429,14 @@ export function RoadmapClient({ acePassProb, userId, initialDoc, examGoals }: Pr
                         return (
                           <div
                             key={it.id}
-                            className="flex items-start gap-3 rounded-xl border border-[#2a2f3f] bg-[#0f1117] px-3 py-2.5"
+                            className="flex items-start gap-3 rounded-xl border border-border bg-bg px-3 py-2.5"
                           >
                             <span
-                              className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[9px] font-bold"
+                              className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-xs font-bold"
                               style={{
-                                background: it.done ? "#22c55e" : "transparent",
-                                border: it.done ? "none" : "1.5px solid #3a4050",
-                                color: "#0f1117",
+                                background: it.done ? "var(--green)" : "transparent",
+                                border: it.done ? "none" : "1.5px solid var(--border2)",
+                                color: "var(--bg)",
                               }}
                             >
                               {it.done ? "✓" : ""}
@@ -449,21 +444,21 @@ export function RoadmapClient({ acePassProb, userId, initialDoc, examGoals }: Pr
                             <div className="min-w-0 flex-1">
                               <div className="flex items-center justify-between gap-2">
                                 <p
-                                  className="text-xs font-medium text-[#c0c8d8]"
+                                  className="text-xs font-medium text-fg"
                                   style={{ textDecoration: it.done ? "line-through" : "none" }}
                                 >
                                   {it.text || "（無題）"}
                                 </p>
                                 {it.done && (
-                                  <span className="shrink-0 text-[9px] font-semibold text-[#22c55e]">
+                                  <span className="shrink-0 text-xs font-semibold text-green">
                                     完了
                                   </span>
                                 )}
                               </div>
-                              {it.detail && <p className="text-[11px] text-[#555e70]">{it.detail}</p>}
+                              {it.detail && <p className="text-xs text-muted2">{it.detail}</p>}
                               {isAce && !it.done && acePassProb !== null && (
                                 <div className="mt-2 flex items-center gap-2">
-                                  <div className="h-px flex-1 overflow-hidden rounded-full bg-[#2a2f3f]">
+                                  <div className="h-px flex-1 overflow-hidden rounded-full bg-border">
                                     <div
                                       className="h-full rounded-full transition-all"
                                       style={{ width: `${acePassProb}%`, background: passColor(acePassProb) }}

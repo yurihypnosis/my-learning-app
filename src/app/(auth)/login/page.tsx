@@ -31,8 +31,8 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="rounded-2xl bg-card p-7 shadow-2xl">
-      <h1 className="mb-1 text-center text-xl font-extrabold text-slate-100">My Learning App</h1>
+    <div className="rounded-xl border border-border bg-card p-7">
+      <h1 className="mb-1 text-center text-xl font-medium text-fg">My Learning App</h1>
       <p className="mb-6 text-center text-xs text-subtle">ログインして学習を続ける</p>
 
       <form onSubmit={onSubmit} className="space-y-3">
@@ -66,7 +66,7 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 py-3 text-sm font-bold text-white disabled:opacity-50"
+          className="w-full rounded-xl bg-primary py-3 text-sm font-medium text-accent-ink hover:bg-primary2 disabled:opacity-50"
         >
           {loading && <Spinner />}
           {loading ? "ログイン中…" : "ログイン"}

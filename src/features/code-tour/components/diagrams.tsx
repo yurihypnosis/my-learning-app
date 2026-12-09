@@ -2,11 +2,11 @@
 // 静的コンテンツなのでJSXのSVGとして直接書く。配色はquestion-authoringのviz規約と揃える
 // （muted #8892a4 / fg #e8eaf0 / accent #3b82f6・#60a5fa / green #6ab08d / red #c47070 / amber #c9a04a）。
 
-const MUTED = "#8892a4";
-const FG = "#e8eaf0";
-const ACCENT = "#3b82f6";
-const ACCENT2 = "#60a5fa";
-const LINE = "#2a2f3f";
+const MUTED = "var(--muted)";
+const FG = "var(--fg)";
+const ACCENT = "var(--primary)";
+const ACCENT2 = "var(--primary2)";
+const LINE = "var(--border)";
 const GREEN = "#6ab08d";
 const AMBER = "#c9a04a";
 

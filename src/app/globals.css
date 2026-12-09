@@ -131,10 +131,10 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     color: var(--fg); font-weight: 500; font-size: 14px;
   }
   .brand-name { font-size: 14.5px; font-weight: 700; letter-spacing: 0.01em; }
-  .brand-sub { font-size: 10.5px; color: var(--muted2); margin-top: 1px; }
+  .brand-sub { font-size: 12px; color: var(--muted2); margin-top: 1px; }
 
   .nav-group-label {
-    font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--muted2); padding: 10px 10px 2px;
   }
   .nav { display: flex; flex-direction: column; gap: 2px; }
@@ -156,7 +156,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   }
   .nav-item.active svg { opacity: 1; }
   .nav-item .badge {
-    margin-left: auto; font-size: 10.5px; font-weight: 700;
+    margin-left: auto; font-size: 12px; font-weight: 700;
     background: var(--card2); padding: 1px 6px; border-radius: 999px;
   }
   .nav-item:not(.active) .badge { background: var(--card2); color: var(--muted2); }
@@ -183,7 +183,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   .tabbar { display: none; }
   .tab {
     flex: 1; min-height: 56px; display: flex; flex-direction: column; align-items: center;
-    justify-content: center; gap: 4px; font-size: 11px; color: var(--muted);
+    justify-content: center; gap: 4px; font-size: 12px; color: var(--muted);
   }
   .tab[aria-current="page"] { color: var(--fg); }
   .more-item {
@@ -199,20 +199,20 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     gap: 20px; margin-bottom: 26px; flex-wrap: wrap;
   }
   .greeting h1 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
-  .greeting p { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
+  .greeting p { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
   .topbar-actions { display: flex; align-items: center; gap: 10px; }
 
   .subject-switcher { position: relative; }
   .subject-trigger {
     display: flex; align-items: center; gap: 8px;
     background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-    padding: 8px 12px; font-size: 12.5px; font-weight: 600; color: var(--fg);
+    padding: 8px 12px; font-size: 12px; font-weight: 600; color: var(--fg);
   }
   .subject-trigger:hover { border-color: var(--border2); }
   .subject-trigger .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
   .subject-trigger .chev { color: var(--muted2); flex-shrink: 0; }
   .subject-trigger .kicker {
-    font-size: 9.5px; font-weight: 700; color: var(--muted2);
+    font-size: 12px; font-weight: 700; color: var(--muted2);
     text-transform: uppercase; letter-spacing: 0.06em; margin-right: 2px;
   }
   .subject-menu {
@@ -227,7 +227,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   .subject-menu-item:hover { background: var(--card2); color: var(--fg); }
   .subject-menu-item.current { background: var(--card2); color: var(--fg); font-weight: 700; }
   .subject-menu-item .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
-  .subject-menu-item .pct { margin-left: auto; font-size: 10.5px; color: var(--muted2); font-weight: 700; }
+  .subject-menu-item .pct { margin-left: auto; font-size: 12px; color: var(--muted2); font-weight: 700; }
 
   .avatar-top {
     width: 36px; height: 36px; border-radius: 10px;
@@ -246,9 +246,9 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     margin-bottom: 14px; gap: 10px;
   }
   .card-title { font-size: 14px; font-weight: 700; }
-  .card-sub { font-size: 11.5px; color: var(--muted2); margin-top: 2px; }
+  .card-sub { font-size: 12px; color: var(--muted2); margin-top: 2px; }
   .section-label {
-    font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
     color: var(--muted2); margin: 2px 0 2px 2px;
   }
 
@@ -288,14 +288,14 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   .pill-select { display: flex; background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 2px; }
   .pill-select button {
     border: none; background: transparent; color: var(--muted2);
-    font-size: 11px; font-weight: 600; padding: 5px 9px; border-radius: 6px;
+    font-size: 12px; font-weight: 600; padding: 5px 9px; border-radius: 6px;
   }
   .pill-select button.on { background: var(--card); color: var(--fg); }
 
   .pill-row { display: flex; overflow: hidden; border-radius: 12px; border: 1px solid var(--border); }
   .pill-row button {
     flex: 1; border: none; border-right: 1px solid var(--border); background: transparent;
-    color: var(--muted); font-size: 12.5px; font-weight: 600; padding: 11px 8px;
+    color: var(--muted); font-size: 12px; font-weight: 600; padding: 11px 8px;
     display: flex; align-items: center; justify-content: center; gap: 6px;
   }
   .pill-row button:last-child { border-right: none; }
@@ -311,7 +311,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     border-radius: 999px; padding: 7px 13px; font-size: 12px; font-weight: 600;
     transition: border-color 0.15s, color 0.15s, background 0.15s;
   }
-  .filter-chip .n { font-size: 10.5px; opacity: 0.7; font-variant-numeric: tabular-nums; }
+  .filter-chip .n { font-size: 12px; opacity: 0.7; font-variant-numeric: tabular-nums; }
   .filter-chip:hover { border-color: var(--border2); color: var(--fg); }
   .filter-chip.on { background: var(--primary-soft); border-color: var(--primary); color: var(--primary2); }
 
@@ -325,7 +325,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   }
   .bar-fill { width: 100%; border-radius: 7px; background: var(--primary); }
   .bar-fill.today { background: var(--fg); }
-  .bar-label { font-size: 10.5px; color: var(--muted2); }
+  .bar-label { font-size: 12px; color: var(--muted2); }
 
   /* ---------- 推移グラフ（週ごとの折れ線） ---------- */
   .trend-chart { position: relative; margin-top: 4px; }
@@ -339,7 +339,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     content: attr(data-tip);
     position: absolute; bottom: calc(100% - 8px); left: 50%; transform: translateX(-50%);
     background: var(--bg); border: 1px solid var(--border2); color: var(--fg);
-    font-size: 11px; font-weight: 500; padding: 5px 9px; border-radius: 7px;
+    font-size: 12px; font-weight: 500; padding: 5px 9px; border-radius: 7px;
     white-space: nowrap; z-index: 30;
     pointer-events: none;
   }
@@ -349,7 +349,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
   .trend-legend { display: flex; flex-wrap: wrap; gap: 14px; }
   .trend-legend-item {
-    display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted);
+    display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted);
   }
   .trend-legend-item .sw { width: 12px; height: 3px; border-radius: 2px; flex-shrink: 0; }
   /* 破線の系列は凡例も破線にする（色だけに頼らせない） */
@@ -374,14 +374,14 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   .gauge svg { width: 100%; height: 100%; transform: rotate(-90deg); }
   .gauge-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .gauge-pct { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-  .gauge-tag { font-size: 9.5px; color: var(--muted2); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
-  .gauge-foot { margin-top: 10px; font-size: 11.5px; color: var(--muted); text-align: center; }
+  .gauge-tag { font-size: 12px; color: var(--muted2); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
+  .gauge-foot { margin-top: 10px; font-size: 12px; color: var(--muted); text-align: center; }
 
   /* ---------- Table ---------- */
   .table-scroll { overflow-x: auto; }
   .table { width: 100%; border-collapse: collapse; }
   .table thead th {
-    text-align: left; font-size: 10.5px; color: var(--muted2); font-weight: 700;
+    text-align: left; font-size: 12px; color: var(--muted2); font-weight: 700;
     letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 8px 10px;
     border-bottom: 1px solid var(--border);
   }
@@ -392,10 +392,10 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   .row-subject { display: flex; align-items: center; gap: 10px; }
   .row-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
   .row-name { font-weight: 600; font-size: 13px; }
-  .row-sub { font-size: 11px; color: var(--muted2); }
+  .row-sub { font-size: 12px; color: var(--muted2); }
   .accuracy-track { width: 84px; height: 5px; border-radius: 3px; background: var(--card2); overflow: hidden; flex-shrink: 0; }
   .accuracy-fill { height: 100%; border-radius: 3px; }
-  .status-pill { font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; display: inline-block; white-space: nowrap; }
+  .status-pill { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; display: inline-block; white-space: nowrap; }
 
   /* ---------- Start practice ---------- */
   .start-card {
@@ -424,21 +424,21 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     color: var(--muted); font-weight: 500; font-size: 20px;
   }
   .profile-name { font-size: 14px; font-weight: 700; }
-  .profile-role { font-size: 11.5px; color: var(--muted2); margin-top: 2px; }
+  .profile-role { font-size: 12px; color: var(--muted2); margin-top: 2px; }
   .profile-stats {
     display: flex; justify-content: center; gap: 22px;
     margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);
   }
   .profile-stat b { display: block; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .profile-stat span { font-size: 10px; color: var(--muted2); }
+  .profile-stat span { font-size: 12px; color: var(--muted2); }
 
   .cal-strip { display: flex; gap: 6px; }
   .cal-day {
     flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;
-    padding: 8px 0; border-radius: 10px; font-size: 11px; color: var(--muted);
+    padding: 8px 0; border-radius: 10px; font-size: 12px; color: var(--muted);
     font-variant-numeric: tabular-nums;
   }
-  .cal-day .dow { font-size: 9.5px; color: var(--muted2); }
+  .cal-day .dow { font-size: 12px; color: var(--muted2); }
   .cal-day.today { background: var(--primary); color: var(--accent-ink); }
   .cal-day.today .dow { color: var(--accent-ink); opacity: 0.75; }
   .cal-day.exam { border: 1px solid var(--red); color: var(--red); }
@@ -451,7 +451,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   .res-item:hover { border-color: var(--border2); }
   .res-tag { width: 6px; height: 26px; border-radius: 4px; flex-shrink: 0; }
   .res-item .t { font-size: 12px; font-weight: 600; }
-  .res-item .s { font-size: 10.5px; color: var(--muted2); }
+  .res-item .s { font-size: 12px; color: var(--muted2); }
 
   .goal-card {
     background: var(--card);
@@ -464,7 +464,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     display: flex; align-items: center; justify-content: center; border: 1px solid var(--border2);
   }
   .goal-card h3 { margin: 0 0 6px; font-size: 14px; font-weight: 700; }
-  .goal-card p { margin: 0 0 16px; font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+  .goal-card p { margin: 0 0 16px; font-size: 12px; color: var(--muted); line-height: 1.6; }
   .goal-card .btn-primary { width: 100%; }
 
   /* ---------- Catalog ---------- */
@@ -488,16 +488,16 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative;
   }
   .catalog-name { font-size: 14px; font-weight: 700; margin-top: 2px; }
-  .catalog-sub { font-size: 11px; color: var(--muted2); margin-top: 2px; }
+  .catalog-sub { font-size: 12px; color: var(--muted2); margin-top: 2px; }
   .catalog-progress-row { display: flex; align-items: center; gap: 8px; margin: 14px 0 4px; }
   .catalog-progress-row .accuracy-track { flex: 1; width: auto; height: 6px; }
   .catalog-meta {
     display: flex; align-items: center; justify-content: space-between;
-    font-size: 11px; color: var(--muted2); margin-bottom: 14px;
+    font-size: 12px; color: var(--muted2); margin-bottom: 14px;
   }
   .catalog-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
   .set-toggle {
-    display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700;
     color: var(--muted2); border: 1px solid var(--border); border-radius: 999px;
     padding: 3px 9px 3px 10px; background: var(--card2);
   }
@@ -506,7 +506,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   .set-list { display: flex; flex-direction: column; gap: 6px; margin: 2px 0 12px; padding-left: 2px; }
   .set-row {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    font-size: 11.5px; color: var(--muted); padding: 6px 9px; border-radius: 8px; background: var(--card2);
+    font-size: 12px; color: var(--muted); padding: 6px 9px; border-radius: 8px; background: var(--card2);
   }
   .set-row b { color: var(--fg); font-weight: 600; }
 
@@ -517,9 +517,9 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     border-radius: var(--radius-lg); padding: 16px; text-align: center;
   }
   .log-stat b { display: block; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-  .log-stat span { font-size: 11px; color: var(--muted2); margin-top: 4px; display: block; }
+  .log-stat span { font-size: 12px; color: var(--muted2); margin-top: 4px; display: block; }
 
-  .heatmap-legend { display: flex; align-items: center; gap: 5px; font-size: 10px; color: var(--muted2); }
+  .heatmap-legend { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted2); }
   .heatmap-legend .sw { width: 10px; height: 10px; border-radius: 3px; }
   .heatmap-wrap { overflow-x: auto; padding-bottom: 4px; }
   .heatmap-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 12px); gap: 3px; width: max-content; }
@@ -528,7 +528,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     content: attr(data-tip);
     position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
     background: var(--bg); border: 1px solid var(--border2); color: var(--fg);
-    font-size: 11px; font-weight: 500; padding: 5px 8px; border-radius: 7px;
+    font-size: 12px; font-weight: 500; padding: 5px 8px; border-radius: 7px;
     white-space: nowrap; z-index: 20; pointer-events: none;
   }
 
@@ -537,24 +537,24 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     border-radius: var(--radius-md); padding: 13px 15px; margin-bottom: 8px;
   }
   .day-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; }
-  .day-head .lbl { font-size: 12.5px; font-weight: 600; color: var(--fg); }
-  .day-head .time { font-size: 10.5px; color: var(--muted2); font-variant-numeric: tabular-nums; }
+  .day-head .lbl { font-size: 12px; font-weight: 600; color: var(--fg); }
+  .day-head .time { font-size: 12px; color: var(--muted2); font-variant-numeric: tabular-nums; }
   .day-stats { display: flex; align-items: center; gap: 14px; margin-bottom: 9px; flex-wrap: wrap; }
   .day-stats .cnt { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .day-stats .acc-track { width: 70px; height: 4px; border-radius: 3px; background: var(--card3); overflow: hidden; }
   .day-stats .acc-fill { height: 100%; border-radius: 3px; }
-  .day-stats .acc-pct { font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .day-stats .marks { font-size: 10px; color: var(--muted2); }
+  .day-stats .acc-pct { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .day-stats .marks { font-size: 12px; color: var(--muted2); }
   .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-  .tag-chip { font-size: 10px; color: var(--muted); border: 1px solid var(--border); background: var(--card3); border-radius: 7px; padding: 2px 8px; }
+  .tag-chip { font-size: 12px; color: var(--muted); border: 1px solid var(--border); background: var(--card3); border-radius: 7px; padding: 2px 8px; }
   .cat-row { display: flex; flex-wrap: wrap; gap: 10px; }
-  .cat-row .item { display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: var(--muted); }
+  .cat-row .item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); }
   .cat-row .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
 
   /* ---------- Analysis ---------- */
   .overview-card { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
   .overview-card .big { font-size: 38px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
-  .overview-meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 11.5px; color: var(--muted2); margin-top: 10px; }
+  .overview-meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted2); margin-top: 10px; }
   .overview-meta b { color: var(--red); font-weight: 700; }
   .overview-score { text-align: right; }
   .overview-score-track {
@@ -570,8 +570,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   .section-row .srow-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .section-row .srow-left > svg { flex-shrink: 0; color: var(--muted2); transition: transform 0.15s; }
   .section-row.open .srow-left > svg { transform: rotate(90deg); }
-  .section-row .sname { font-size: 12.5px; font-weight: 600; color: var(--fg); }
-  .section-row .sright { display: flex; align-items: center; gap: 10px; font-size: 10.5px; color: var(--muted2); flex-shrink: 0; font-variant-numeric: tabular-nums; }
+  .section-row .sname { font-size: 12px; font-weight: 600; color: var(--fg); }
+  .section-row .sright { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted2); flex-shrink: 0; font-variant-numeric: tabular-nums; }
   .section-row .spct { font-weight: 700; width: 36px; text-align: right; }
   .section-row .strack { height: 5px; border-radius: 3px; background: var(--card3); overflow: hidden; }
   .section-row .sfill { height: 100%; border-radius: 3px; }
@@ -586,12 +586,12 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   .weak-q-row:hover { border-color: var(--border2); background: var(--card3); }
   .weak-q-row .qdot { width: 7px; height: 7px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
   .weak-q-row .qtext { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
-  .weak-q-row .qmeta { font-size: 10.5px; color: var(--muted2); margin: 3px 0 0; display: flex; gap: 8px; flex-wrap: wrap; }
+  .weak-q-row .qmeta { font-size: 12px; color: var(--muted2); margin: 3px 0 0; display: flex; gap: 8px; flex-wrap: wrap; }
   .weak-q-row .arrow { margin-left: auto; color: var(--muted2); font-size: 12px; flex-shrink: 0; }
 
   .cal-grid { display: grid; grid-template-columns: 60px 1fr 1fr; gap: 6px; }
-  .cal-grid .hd { font-size: 10px; color: var(--muted2); text-align: center; font-weight: 600; }
-  .cal-grid .rl { display: flex; align-items: center; font-size: 10px; color: var(--muted2); font-weight: 600; }
+  .cal-grid .hd { font-size: 12px; color: var(--muted2); text-align: center; font-weight: 600; }
+  .cal-grid .rl { display: flex; align-items: center; font-size: 12px; color: var(--muted2); font-weight: 600; }
   .cal-grid .cell { border-radius: 9px; text-align: center; padding: 11px 0; border: 1px solid var(--border); background: var(--card2); }
   .cal-grid .cell b { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .cal-grid .cell.danger { border-color: var(--red); background: var(--red-soft); }
@@ -671,10 +671,10 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
   .explain-card { background: var(--card2); border: 1px solid var(--border); border-radius: 13px; padding: 17px; margin-bottom: 16px; }
   .explain-card .lbl {
-    font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
     color: var(--muted2); margin-bottom: 5px;
   }
-  .explain-card p { font-size: 12.5px; line-height: 1.8; color: var(--muted); margin: 0; }
+  .explain-card p { font-size: 12px; line-height: 1.8; color: var(--muted); margin: 0; }
 
   /* 解説中の図（explanation_data.viz）を専用カードで見せる。 */
   .figure-card { border: 1px solid var(--border); border-radius: 13px; overflow: hidden; background: var(--card); }

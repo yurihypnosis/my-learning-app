@@ -78,7 +78,7 @@ export function ThemePractice({
 
   return (
     <section className="mb-6">
-      <p className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-muted2">
+      <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-muted2">
         テーマ横断演習
       </p>
       <p className="mb-2 text-xs text-muted2">
@@ -104,7 +104,7 @@ export function ThemePractice({
                 style={{ background: on ? t.color : "var(--border2)" }}
               />
               {t.name}
-              <span className="text-[10px] opacity-60">{t.active}</span>
+              <span className="text-xs opacity-60">{t.active}</span>
             </button>
           );
         })}

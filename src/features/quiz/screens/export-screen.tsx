@@ -55,7 +55,7 @@ export function ExportScreen({
           </button>
         </div>
 
-        <p className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-muted2">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-muted2">
           対象
         </p>
         <div className="mb-5 flex overflow-hidden rounded-xl border border-border">
@@ -106,7 +106,7 @@ export function ExportScreen({
           readOnly
           value={csv.csvText}
           onFocus={(e) => e.target.select()}
-          className="mb-4 min-h-[180px] w-full resize-y overflow-x-auto rounded-xl border border-border bg-card2 px-3 py-2.5 font-mono text-[11px] text-muted"
+          className="mb-4 min-h-[180px] w-full resize-y overflow-x-auto rounded-xl border border-border bg-card2 px-3 py-2.5 font-mono text-xs text-muted"
         />
       </div>
     </div>

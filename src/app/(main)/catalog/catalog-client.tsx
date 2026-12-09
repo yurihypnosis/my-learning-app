@@ -218,7 +218,7 @@ export function CatalogClient({
                     />
                   </div>
                   <span
-                    className="text-[11.5px] font-bold"
+                    className="text-xs font-bold"
                     style={{ color: g.answers === 0 ? "var(--muted2)" : undefined }}
                   >
                     {g.answers === 0 ? "—" : `${Math.round(g.accuracy * 100)}%`}

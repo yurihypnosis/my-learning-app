@@ -294,7 +294,7 @@ export function AnalysisScreen({
         })}
       </div>
 
-      <p className="mb-2.5 text-[10.5px] text-muted2">クリックするとその問題だけを復習できます</p>
+      <p className="mb-2.5 text-xs text-muted2">クリックするとその問題だけを復習できます</p>
 
       <div className="mb-6">
         {worst.length === 0 && (
@@ -350,7 +350,7 @@ export function AnalysisScreen({
             <p className="m-0 text-[12.5px] font-bold text-red">
               「自信あり」なのに誤答 {cal.sureWrong}問
             </p>
-            <p className="m-0 mt-0.5 text-[11px] text-muted">最優先で復習を。</p>
+            <p className="m-0 mt-0.5 text-xs text-muted">最優先で復習を。</p>
           </div>
           <button
             className="btn-ghost btn-sm"
@@ -386,10 +386,10 @@ export function AnalysisScreen({
       <div className="card flex items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="m-0 text-[12.5px] font-semibold">記憶エンジンを再構築</p>
-          <p className="m-0 mt-0.5 text-[11px] text-muted2">
+          <p className="m-0 mt-0.5 text-xs text-muted2">
             過去の解答から復習間隔・合格ナビの精度を作り直します
           </p>
-          {backfillMsg && <p className="mt-2 text-[11px] text-green">{backfillMsg}</p>}
+          {backfillMsg && <p className="mt-2 text-xs text-green">{backfillMsg}</p>}
         </div>
         <button
           className="btn-ghost btn-sm shrink-0"
