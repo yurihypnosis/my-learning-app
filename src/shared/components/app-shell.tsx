@@ -8,7 +8,9 @@ import {
   useMemo,
   useState,
 } from "react";
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { Dialog } from "@/shared/components/ui/dialog";
 import { createClient } from "@/shared/lib/supabase/client";
 
 // ── トップバーの見出し／現在の問題集を、配下のページから設定するための器 ──
@@ -121,6 +123,16 @@ const NAV_SUB = [
     ),
   },
   {
+    href: "/g-kentei/cheatsheet",
+    label: "G検定 チートシート",
+    icon: (
+      <>
+        <path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z" />
+        <path d="M8 9h8M8 13h6" />
+      </>
+    ),
+  },
+  {
     href: "/code-tour",
     label: "コードの読み方",
     icon: <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" />,
@@ -154,6 +166,49 @@ function NavIcon({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** 通常クリックは go() でクライアント遷移、修飾キー付きはブラウザ標準（新規タブ等）に任せる。 */
+function NavLink({
+  href,
+  active,
+  go,
+  className,
+  onNavigate,
+  children,
+}: {
+  href: string;
+  active: boolean;
+  go: (href: string) => void;
+  className: string;
+  onNavigate?: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <Link
+      href={href}
+      prefetch={false}
+      aria-current={active ? "page" : undefined}
+      className={className}
+      onClick={(e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        onNavigate?.();
+        go(href);
+      }}
+    >
+      {children}
+    </Link>
+  );
+}
+
+const TABS = [
+  { href: "/", label: "ホーム", icon: NAV_MAIN[0].icon },
+  { href: "/catalog", label: "問題集", icon: NAV_MAIN[1].icon },
+  { href: "/flashcards", label: "カード", icon: NAV_MAIN[2].icon },
+  { href: "/log", label: "ログ", icon: NAV_MAIN[4].icon },
+];
+// 下部タブに無い項目は「その他」シートにまとめる
+const MORE_ITEMS = [NAV_MAIN[3], ...NAV_SUB];
+
 export function AppShell({
   email,
   exams,
@@ -170,6 +225,7 @@ export function AppShell({
   const [navOverride, setNavOverride] = useState("");
   const [subject, setSubject] = useState<{ slug: string; name: string } | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
 
   const setHeader = useCallback((t: string, s: string, nav: string) => {
     setTitle(t);
@@ -247,14 +303,16 @@ export function AppShell({
             <div className="nav-group-label">メイン</div>
             <div className="nav">
               {NAV_MAIN.map((item) => (
-                <button
+                <NavLink
                   key={item.href}
-                  onClick={() => go(item.href)}
+                  href={item.href}
+                  go={go}
+                  active={isActive(item.href)}
                   className={`nav-item ${isActive(item.href) ? "active" : ""}`}
                 >
                   <NavIcon>{item.icon}</NavIcon>
                   {item.label}
-                </button>
+                </NavLink>
               ))}
             </div>
           </div>
@@ -263,14 +321,16 @@ export function AppShell({
             <div className="nav-group-label">分析・その他</div>
             <div className="nav">
               {NAV_SUB.map((item) => (
-                <button
+                <NavLink
                   key={item.href}
-                  onClick={() => go(item.href)}
+                  href={item.href}
+                  go={go}
+                  active={isActive(item.href)}
                   className={`nav-item ${isActive(item.href) ? "active" : ""}`}
                 >
                   <NavIcon>{item.icon}</NavIcon>
                   {item.label}
-                </button>
+                </NavLink>
               ))}
             </div>
           </div>
@@ -278,8 +338,7 @@ export function AppShell({
           <div className="sidebar-footer">
             <div className="avatar-sm">{initial}</div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[12.5px] font-semibold text-fg">{userName}</p>
-              <p className="text-[10.5px] text-muted2">個人プラン</p>
+              <p className="truncate text-[13px] text-fg">{userName}</p>
             </div>
             <button className="icon-btn" onClick={logout} title="ログアウト" aria-label="ログアウト">
               <svg
@@ -299,7 +358,7 @@ export function AppShell({
           </div>
         </aside>
 
-        <main className="main-col">
+        <main className="main-col" id="main">
           <div className="topbar">
             <div className="greeting">
               <h1>{title}</h1>
@@ -308,11 +367,16 @@ export function AppShell({
             <div className="topbar-actions">
               {exams.length > 0 && (
                 <div className="subject-switcher">
-                  <button className="subject-trigger" onClick={() => setMenuOpen((o) => !o)}>
+                  <button
+                    className="subject-trigger"
+                    aria-expanded={menuOpen}
+                    aria-haspopup="true"
+                    onClick={() => setMenuOpen((o) => !o)}
+                  >
                     <span className="kicker">問題集</span>
                     <span
                       className="dot"
-                      style={{ background: subject ? "#3b82f6" : "#59627a" }}
+                      style={{ background: subject ? "var(--primary)" : "var(--muted2)" }}
                     />
                     <span className="max-w-[150px] truncate">
                       {subject?.name ?? "すべて"}
@@ -344,7 +408,7 @@ export function AppShell({
                           }}
                           className={`subject-menu-item ${!subject ? "current" : ""}`}
                         >
-                          <span className="dot" style={{ background: "#59627a" }} />
+                          <span className="dot" style={{ background: "var(--muted2)" }} />
                           <span className="min-w-0 flex-1 truncate">すべて（全体の状況）</span>
                         </button>
                         <div className="my-1.5 h-px bg-border" />
@@ -365,7 +429,7 @@ export function AppShell({
                                 className="dot"
                                 style={{
                                   background:
-                                    g.examKey === currentExamKey ? "#3b82f6" : "#343a4a",
+                                    g.examKey === currentExamKey ? "var(--primary)" : "var(--border2)",
                                 }}
                               />
                               <span className="min-w-0 flex-1 truncate">
@@ -379,12 +443,65 @@ export function AppShell({
                   )}
                 </div>
               )}
-              <div className="avatar-top">{initial}</div>
-            </div>
+                          </div>
           </div>
 
           {children}
         </main>
+
+        <nav className="tabbar" aria-label="メイン">
+          {TABS.map((t) => (
+            <NavLink
+              key={t.href}
+              href={t.href}
+              go={go}
+              active={isActive(t.href)}
+              className="tab"
+            >
+              <NavIcon>{t.icon}</NavIcon>
+              {t.label}
+            </NavLink>
+          ))}
+          <button
+            type="button"
+            className="tab"
+            aria-haspopup="dialog"
+            aria-current={MORE_ITEMS.some((i) => isActive(i.href)) ? "page" : undefined}
+            onClick={() => setMoreOpen(true)}
+          >
+            <NavIcon>
+              <circle cx="5" cy="12" r="1.5" />
+              <circle cx="12" cy="12" r="1.5" />
+              <circle cx="19" cy="12" r="1.5" />
+            </NavIcon>
+            その他
+          </button>
+        </nav>
+
+        <Dialog open={moreOpen} onClose={() => setMoreOpen(false)} label="その他のメニュー">
+          <div className="flex flex-col pt-6">
+            {MORE_ITEMS.map((item) => (
+              <NavLink
+                key={item.href}
+                href={item.href}
+                go={go}
+                active={isActive(item.href)}
+                onNavigate={() => setMoreOpen(false)}
+                className="more-item"
+              >
+                <NavIcon>{item.icon}</NavIcon>
+                {item.label}
+              </NavLink>
+            ))}
+            <button type="button" className="more-item" onClick={logout}>
+              <NavIcon>
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <path d="M16 17l5-5-5-5M21 12H9" />
+              </NavIcon>
+              ログアウト（{userName}）
+            </button>
+          </div>
+        </Dialog>
       </div>
     </ChromeContext.Provider>
   );

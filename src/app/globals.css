@@ -139,7 +139,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   }
   .nav { display: flex; flex-direction: column; gap: 2px; }
   .nav-item {
-    display: flex; align-items: center; gap: 11px;
+    display: flex; align-items: center; gap: 11px; min-height: 40px;
     width: 100%; text-align: left;
     padding: 9px 11px; border-radius: 10px;
     font-size: 13.2px; color: var(--muted);
@@ -178,6 +178,20 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     transition: color 0.15s, border-color 0.15s;
   }
   .icon-btn:hover { color: var(--fg); border-color: var(--border2); }
+
+  /* ---------- Mobile tab bar / more sheet ---------- */
+  .tabbar { display: none; }
+  .tab {
+    flex: 1; min-height: 56px; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 4px; font-size: 11px; color: var(--muted);
+  }
+  .tab[aria-current="page"] { color: var(--fg); }
+  .more-item {
+    display: flex; align-items: center; gap: 12px; min-height: 52px; width: 100%;
+    border-top: 1px solid var(--border); font-size: 15px; color: var(--fg); text-align: left;
+  }
+  .more-item:last-child { border-bottom: 1px solid var(--border); }
+  .more-item[aria-current="page"] { color: var(--primary2); }
 
   /* ---------- Topbar ---------- */
   .topbar {
@@ -685,22 +699,14 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   }
   @media (max-width: 880px) {
     .shell { grid-template-columns: 1fr; }
-    .sidebar {
-      position: sticky; top: 0; z-index: 40; height: auto;
-      flex-direction: row; align-items: center; overflow-x: auto; padding: 12px; gap: 12px;
+    .sidebar { display: none; }
+    .tabbar {
+      display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      background: var(--bg); border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom);
     }
-    /* 横並びになるので、各ブロックは縮まず折り返さない。放っておくとブランド名が
-       3行に折り返してヘッダが画面の1/5を占めてしまう。 */
-    .sidebar > * { flex-shrink: 0; }
-    .brand { padding: 4px 6px; }
-    .brand-name,
-    .brand-sub { white-space: nowrap; }
-    .sidebar-footer { margin-top: 0; border-top: none; border-left: 1px solid var(--border); padding-left: 12px; padding-top: 0; }
-    .nav { flex-direction: row; }
-    .nav-item { white-space: nowrap; }
-    .nav-group-label { display: none; }
     .two-up { grid-template-columns: 1fr; }
-    .main-col { padding: 18px 16px 40px; }
+    .main-col { padding: 18px 16px calc(80px + env(safe-area-inset-bottom)); }
     .catalog-grid { grid-template-columns: 1fr; }
     .quick-actions { grid-template-columns: 1fr; }
     .log-stat-row { gap: 8px; }
