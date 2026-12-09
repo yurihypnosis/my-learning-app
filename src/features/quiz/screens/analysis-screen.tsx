@@ -20,7 +20,7 @@ import {
 // 残り3つは不正解時に自己申告した理解度（1..3）で絞る（旧「理解度で見直す」画面を統合）。
 type WeakFilter = "all" | 1 | 2 | 3;
 const WEAK_FILTERS: { key: WeakFilter; label: string; color: string }[] = [
-  { key: "all", label: "弱点順", color: "#8892a4" },
+  { key: "all", label: "弱点順", color: "var(--muted)" },
   ...COMPREHENSION_LEVELS.map((c) => ({ key: c.level as WeakFilter, label: c.label, color: c.color })),
 ];
 
@@ -89,7 +89,7 @@ export function AnalysisScreen({
     [sections]
   );
   const secColor = (pct: number, attempted: number): string =>
-    attempted === 0 ? "#59627a" : pct >= 70 ? "#22c55e" : pct >= 40 ? "#f59e0b" : "#ef4444";
+    attempted === 0 ? "var(--muted2)" : pct >= 70 ? "var(--green)" : pct >= 40 ? "var(--amber)" : "var(--red)";
   const overPct = Math.round(overview.mastery * 100);
 
   // 自己申告した理解度（1..3）が付いている問題（不正解時にクイズ画面から申告）
@@ -285,7 +285,7 @@ export function AnalysisScreen({
             >
               <span
                 className="h-1.5 w-1.5 shrink-0 rounded-full"
-                style={{ background: on ? color : "#343a4a" }}
+                style={{ background: on ? color : "var(--border2)" }}
               />
               {label}
               {n !== undefined && <span className="n">{n}</span>}
@@ -347,7 +347,7 @@ export function AnalysisScreen({
       {cal.sureWrong > 0 && (
         <div className="danger-banner">
           <div>
-            <p className="m-0 text-[12.5px] font-bold text-[#f87171]">
+            <p className="m-0 text-[12.5px] font-bold text-red">
               「自信あり」なのに誤答 {cal.sureWrong}問
             </p>
             <p className="m-0 mt-0.5 text-[11px] text-muted">最優先で復習を。</p>
@@ -371,7 +371,7 @@ export function AnalysisScreen({
           <b style={{ color: "var(--green)" }}>{cal.sureCorrect}</b>
         </div>
         <div className={`cell ${cal.sureWrong > 0 ? "danger" : ""}`}>
-          <b style={{ color: cal.sureWrong > 0 ? undefined : "#343a4a" }}>{cal.sureWrong}</b>
+          <b style={{ color: cal.sureWrong > 0 ? undefined : "var(--border2)" }}>{cal.sureWrong}</b>
         </div>
         <div className="rl">自信なし</div>
         <div className="cell">
@@ -389,7 +389,7 @@ export function AnalysisScreen({
           <p className="m-0 mt-0.5 text-[11px] text-muted2">
             過去の解答から復習間隔・合格ナビの精度を作り直します
           </p>
-          {backfillMsg && <p className="mt-2 text-[11px] text-[#3E8E6E]">{backfillMsg}</p>}
+          {backfillMsg && <p className="mt-2 text-[11px] text-green">{backfillMsg}</p>}
         </div>
         <button
           className="btn-ghost btn-sm shrink-0"

@@ -78,10 +78,10 @@ export function ThemePractice({
 
   return (
     <section className="mb-6">
-      <p className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-[#555e70]">
+      <p className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-muted2">
         テーマ横断演習
       </p>
-      <p className="mb-2 text-xs text-[#555e70]">
+      <p className="mb-2 text-xs text-muted2">
         全セットから選んだテーマだけを集めて出題（複数選択可）
       </p>
 
@@ -94,14 +94,14 @@ export function ThemePractice({
               onClick={() => toggle(t.name)}
               className="flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition"
               style={{
-                borderColor: on ? t.color + "55" : "#2a2f3f",
-                color: on ? t.color : "#8892a4",
+                borderColor: on ? t.color + "55" : "var(--border)",
+                color: on ? t.color : "var(--muted)",
                 background: on ? t.color + "0f" : "transparent",
               }}
             >
               <span
                 className="h-1.5 w-1.5 shrink-0 rounded-full"
-                style={{ background: on ? t.color : "#3a4050" }}
+                style={{ background: on ? t.color : "var(--border2)" }}
               />
               {t.name}
               <span className="text-[10px] opacity-60">{t.active}</span>
@@ -112,17 +112,17 @@ export function ThemePractice({
 
       {selNames.size > 0 && (
         <>
-          <div className="mb-2 flex overflow-hidden rounded-xl border border-[#2a2f3f]">
+          <div className="mb-2 flex overflow-hidden rounded-xl border border-border">
             {([5, 10, 20, 0] as const).map((n, i) => {
               const on = count === n;
               return (
                 <button
                   key={i}
                   onClick={() => setCount(n)}
-                  className="flex-1 border-r border-[#2a2f3f] py-2 text-xs font-medium last:border-r-0 transition"
+                  className="flex-1 border-r border-border py-2 text-xs font-medium last:border-r-0 transition"
                   style={{
-                    background: on ? "#1e2230" : "transparent",
-                    color: on ? "#e8eaf0" : "#8892a4",
+                    background: on ? "var(--card)" : "transparent",
+                    color: on ? "var(--fg)" : "var(--muted)",
                   }}
                 >
                   {n === 0 ? `全部 ${activePool.length}` : n}
@@ -134,7 +134,7 @@ export function ThemePractice({
           {activePool.length > 0 ? (
             <button
               onClick={() => onStart(selNames, count || activePool.length)}
-              className="w-full rounded-xl border border-[#2a2f3f] py-3 text-sm font-medium text-[#60a5fa] transition hover:border-[#3b82f6]"
+              className="w-full rounded-xl border border-border py-3 text-sm font-medium text-primary2 transition hover:border-primary"
             >
               横断スタート — {Math.min(count || activePool.length, activePool.length)} 問
             </button>
@@ -143,11 +143,11 @@ export function ThemePractice({
             <div>
               <button
                 onClick={() => onStart(selNames, count || pool.length, true)}
-                className="w-full rounded-xl border border-[#2a2f3f] py-3 text-sm font-medium text-[#60a5fa] transition hover:border-[#3b82f6]"
+                className="w-full rounded-xl border border-border py-3 text-sm font-medium text-primary2 transition hover:border-primary"
               >
                 休眠中も含めて横断スタート — {Math.min(count || pool.length, pool.length)} 問
               </button>
-              <p className="mt-1.5 text-center text-xs text-[#555e70]">
+              <p className="mt-1.5 text-center text-xs text-muted2">
                 選んだテーマはいま全問が休眠中（復習日は先）
               </p>
             </div>
