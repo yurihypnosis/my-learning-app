@@ -1,5 +1,13 @@
 import type { Metadata, Viewport } from "next";
+import { Noto_Sans_JP } from "next/font/google";
 import "./globals.css";
+
+const notoSansJP = Noto_Sans_JP({
+  weight: ["300", "400", "500", "700"],
+  display: "swap",
+  preload: false,
+  variable: "--font-noto-sans-jp",
+});
 
 export const metadata: Metadata = {
   title: { default: "My Learning App", template: "%s | My Learning App" },
@@ -10,7 +18,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0c1220",
+  themeColor: "#13151a",
 };
 
 export default function RootLayout({
@@ -19,15 +27,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ja">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="ja" className={notoSansJP.variable}>
       <body className="antialiased">{children}</body>
     </html>
   );
