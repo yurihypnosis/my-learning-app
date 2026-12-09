@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/shared/lib/supabase/client";
+import { signupErrorMessage } from "@/features/auth/lib/signup-error";
 import { AuthField, Spinner } from "@/features/auth/components/auth-field";
 
 export default function RegisterPage() {
@@ -11,6 +12,7 @@ export default function RegisterPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [passwordError, setPasswordError] = useState(false);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const emailRef = useRef<HTMLInputElement>(null);
@@ -19,9 +21,11 @@ export default function RegisterPage() {
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    setPasswordError(false);
     setMessage("");
     if (password.length < 6) {
       setError("パスワードは6文字以上にしてください。");
+      setPasswordError(true);
       passwordRef.current?.focus();
       return;
     }
@@ -29,7 +33,7 @@ export default function RegisterPage() {
     const supabase = createClient();
     const { data, error } = await supabase.auth.signUp({ email, password });
     if (error) {
-      setError("登録に失敗しました: " + error.message);
+      setError(signupErrorMessage(error));
       setLoading(false);
       emailRef.current?.focus();
       return;
@@ -62,7 +66,7 @@ export default function RegisterPage() {
           placeholder="you@example.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          invalid={!!error && !error.startsWith("パスワード")}
+          invalid={!!error && !passwordError}
           errorId="form-error"
           inputRef={emailRef}
         />
@@ -75,7 +79,7 @@ export default function RegisterPage() {
           autoComplete="new-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          invalid={!!error && error.startsWith("パスワード")}
+          invalid={passwordError}
           errorId="form-error"
           inputRef={passwordRef}
         />

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getServerSupabase, getSessionUser } from "@/shared/lib/supabase/server";
 import { fetchFamilyProgress } from "@/features/quiz/lib/server-data";
 import type { ProgressMap } from "@/features/quiz/lib/selection";
@@ -10,6 +11,8 @@ import {
 import { RoadmapClient } from "./roadmap-client";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = { title: "ロードマップ" };
 
 export default async function RoadmapPage() {
   const supabase = await getServerSupabase();
