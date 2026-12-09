@@ -28,7 +28,7 @@ import { ExportScreen } from "@/features/quiz/screens/export-screen";
 import { AnalysisScreen } from "@/features/quiz/screens/analysis-screen";
 import { DoneScreen } from "@/features/quiz/screens/done-screen";
 import { QuizScreen } from "@/features/quiz/screens/quiz-screen";
-import { usePageHeader, useCurrentSubject } from "@/shared/components/app-shell";
+import { usePageHeader, useCurrentSubject, useFocusMode } from "@/shared/components/app-shell";
 import type { WeeklyBar } from "@/features/quiz/components/dashboard-parts";
 import type { TrendDay } from "@/features/quiz/components/trend-card";
 
@@ -113,6 +113,7 @@ export function LearningApp({
                   nav: "/",
                 };
   usePageHeader(header.t, header.s, header.nav);
+  useFocusMode(screen === "quiz");
   useCurrentSubject(currentSubjectSlug, subjectName);
 
   // 問題集ピッカーは試験単位に折りたたみ、1試験だけ展開する（学習中の試験を初期展開）。
@@ -382,6 +383,7 @@ export function LearningApp({
       progressMap={progressMap}
       persist={persist}
       isSpeakFirstQ={isSpeakFirstQ}
+      onQuit={() => setScreen("menu")}
     />
   );
 }

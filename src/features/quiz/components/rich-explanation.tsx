@@ -1,174 +1,147 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { type ExplanationData } from "@/features/quiz/lib/types";
 import { sanitizeSvg } from "@/shared/lib/security/sanitize-svg";
+import { Dialog } from "@/shared/components/ui/dialog";
+import { Disclosure } from "@/shared/components/ui/disclosure";
 
-// 図（SVG）はドット柄のキャンバスに載せ、クリックでライトボックス拡大できるようにする。
+// 図（SVG）は固定の暗色面に載せる。配色が各問のデータに直書きされているため。
 // 決定木のような細かい図は本文幅だと潰れるため、拡大導線を常に添える。
 function Figure({ svg: rawSvg }: { svg: string }) {
   const [zoom, setZoom] = useState(false);
   const svg = useMemo(() => sanitizeSvg(rawSvg).html, [rawSvg]);
 
-  useEffect(() => {
-    if (!zoom) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setZoom(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [zoom]);
-
   return (
     <>
       <div className="figure-card">
         <div className="figure-head">
-          <p className="text-[10px] font-semibold uppercase tracking-widest text-[#555e70]">
-            図で見る
-          </p>
+          <p className="text-[13px] text-muted">図で見る</p>
           <button className="figure-zoom-btn" onClick={() => setZoom(true)}>
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="11" cy="11" r="7" />
-              <path d="M21 21l-3.5-3.5M11 8v6M8 11h6" />
-            </svg>
-            拡大表示
+            拡大して見る
           </button>
         </div>
         <div
           className="figure-canvas"
-          role="button"
-          tabIndex={0}
+          role="img"
+          aria-label="解説の図。拡大して見るボタンで大きく表示できます"
           onClick={() => setZoom(true)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") setZoom(true);
-          }}
           dangerouslySetInnerHTML={{ __html: svg }}
         />
       </div>
 
-      {zoom && (
-        <div
-          className="lightbox-overlay"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setZoom(false);
-          }}
-        >
-          <div className="lightbox-panel">
-            <button className="lightbox-close" onClick={() => setZoom(false)} aria-label="閉じる">
-              ✕
-            </button>
-            <div dangerouslySetInnerHTML={{ __html: svg }} />
-          </div>
-        </div>
-      )}
+      <Dialog open={zoom} onClose={() => setZoom(false)} label="解説の図" className="bg-[#141720]">
+        <div role="img" aria-label="解説の図" dangerouslySetInnerHTML={{ __html: svg }} />
+      </Dialog>
     </>
   );
 }
 
+function Section({ label, children }: { label: string; children: ReactNode }) {
+  return <Disclosure summary={label}>{children}</Disclosure>;
+}
+
 export function RichExplanation({ data }: { data: ExplanationData }) {
-  const lbl = "mb-2 text-[10px] font-semibold uppercase tracking-widest text-[#555e70]";
   return (
-    <div className="space-y-5 text-sm leading-7 text-[#c0c8d8]">
-      <div>
-        <p className={lbl}>何を問われているか</p>
-        <p>{data.asked}</p>
-      </div>
-
-      {data.point && (
-        <div className="border-l-2 border-[#3b82f6]/60 pl-3.5">
-          <p className={lbl}>決め手</p>
-          <p className="text-[15px] text-[#e8eaf0]">{data.point}</p>
+    <div className="space-y-5 text-[15px] leading-8 text-muted">
+      {/* 先に見せるのは「決め手」と図。決め手が無い問題は考え方を先頭に出す */}
+      {data.point ? (
+        <div className="border-l-2 border-primary pl-4">
+          <p className="mb-1 text-[13px] text-muted">決め手</p>
+          <p className="text-[16px] text-fg">{data.point}</p>
         </div>
-      )}
-
-      {data.kid && (
+      ) : (
         <div>
-          <p className={lbl}>ざっくり言うと</p>
-          <p>{data.kid}</p>
-        </div>
-      )}
-
-      {data.eg && (
-        <div>
-          <p className={lbl}>たとえると</p>
-          <p>{data.eg}</p>
+          <p className="mb-1 text-[13px] text-muted">考え方</p>
+          <p className="text-fg">{data.think}</p>
         </div>
       )}
 
       {data.viz && <Figure svg={data.viz} />}
 
-      {data.terms && data.terms.length > 0 && (
-        <div>
-          <p className={lbl}>キーワード</p>
-          <div className="space-y-2">
-            {data.terms.map(([term, def], i) => (
-              <div key={i} className="flex flex-wrap gap-x-2">
-                <span className="font-semibold text-[#e8eaf0]">{term}</span>
-                <span className="text-[#8892a4]">—</span>
-                <span className="text-[#8892a4]">{def}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
       <div>
-        <p className={lbl}>考え方</p>
-        <p>{data.think}</p>
+        <Section label="何を問われているか">
+          <p>{data.asked}</p>
+        </Section>
+
+        {data.kid && (
+          <Section label="ざっくり言うと">
+            <p>{data.kid}</p>
+          </Section>
+        )}
+
+        {data.eg && (
+          <Section label="たとえると">
+            <p>{data.eg}</p>
+          </Section>
+        )}
+
+        {data.terms && data.terms.length > 0 && (
+          <Section label="キーワード">
+            <div className="space-y-2">
+              {data.terms.map(([term, def], i) => (
+                <div key={i} className="flex flex-wrap gap-x-2">
+                  <span className="text-fg">{term}</span>
+                  <span>{def}</span>
+                </div>
+              ))}
+            </div>
+          </Section>
+        )}
+
+        {data.point && (
+          <Section label="考え方">
+            <p>{data.think}</p>
+          </Section>
+        )}
+
+        {data.calc && (
+          <Section label="手で計算してみる">
+            <pre className="overflow-x-auto whitespace-pre-wrap rounded-lg bg-card2 px-4 py-3.5 font-mono text-[13px] leading-7 text-fg tabular-nums">
+              {data.calc}
+            </pre>
+          </Section>
+        )}
+
+        {data.snippet && (
+          <Section label="正しい書き方">
+            <pre className="overflow-x-auto rounded-lg bg-card2 px-4 py-3.5 font-mono text-[13px] leading-6 text-muted">
+              <code>{data.snippet}</code>
+            </pre>
+          </Section>
+        )}
+
+        {data.vs && (
+          <Section label="混同ポイント">
+            <p>{data.vs}</p>
+          </Section>
+        )}
+
+        {data.why_asked && (
+          <Section label="なぜ問われるか">
+            <p>{data.why_asked}</p>
+          </Section>
+        )}
+
+        {data.usecase && (
+          <Section label="使いどころ・どう役立つか">
+            <p>{data.usecase}</p>
+          </Section>
+        )}
+
+        {data.opt && data.opt.length > 0 && (
+          <Section label="選択肢の解説">
+            <div className="space-y-2">
+              {data.opt.map((o, i) => (
+                <div key={i} className="flex gap-3">
+                  <span className="w-4 shrink-0 text-muted">{"ABCD"[i]}</span>
+                  <span>{o}</span>
+                </div>
+              ))}
+            </div>
+          </Section>
+        )}
       </div>
-
-      {data.calc && (
-        <div>
-          <p className={lbl}>手で計算してみる</p>
-          <pre className="overflow-x-auto whitespace-pre-wrap rounded-xl bg-[#141720] px-4 py-3.5 font-mono text-xs leading-7 text-[#c0c8d8] tabular-nums">
-            {data.calc}
-          </pre>
-        </div>
-      )}
-
-      {data.snippet && (
-        <div>
-          <p className={lbl}>正しい書き方</p>
-          <pre className="overflow-x-auto rounded-xl bg-[#141720] px-4 py-3.5 font-mono text-xs leading-6 text-[#8892a4]">
-            <code>{data.snippet}</code>
-          </pre>
-        </div>
-      )}
-
-      {data.vs && (
-        <div>
-          <p className={lbl}>混同ポイント</p>
-          <p>{data.vs}</p>
-        </div>
-      )}
-
-      {data.why_asked && (
-        <div>
-          <p className={lbl}>なぜ問われるか</p>
-          <p>{data.why_asked}</p>
-        </div>
-      )}
-
-      {data.usecase && (
-        <div className="rounded-xl border border-[#1e2530] bg-[#12151d] px-4 py-3">
-          <p className={lbl}>使いどころ・どう役立つか</p>
-          <p>{data.usecase}</p>
-        </div>
-      )}
-
-      {data.opt && data.opt.length > 0 && (
-        <div>
-          <p className={lbl}>選択肢の解説</p>
-          <div className="space-y-2">
-            {data.opt.map((o, i) => (
-              <div key={i} className="flex gap-3">
-                <span className="w-4 shrink-0 font-semibold text-[#555e70]">{"ABCD"[i]}.</span>
-                <span>{o}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   );
 }

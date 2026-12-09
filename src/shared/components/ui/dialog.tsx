@@ -1,19 +1,21 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { cn } from "@/shared/lib/utils";
 
 type Props = {
   open: boolean;
   onClose: () => void;
   label: string;
   children: ReactNode;
+  className?: string;
 };
 
 /**
  * 標準の dialog 要素を showModal で開く。フォーカストラップ・Esc・
  * 閉じたときのフォーカス復帰はブラウザが行う。
  */
-export function Dialog({ open, onClose, label, children }: Props) {
+export function Dialog({ open, onClose, label, children, className }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -31,7 +33,10 @@ export function Dialog({ open, onClose, label, children }: Props) {
       onClick={(e) => {
         if (e.target === ref.current) onClose();
       }}
-      className="m-auto max-h-[88vh] w-[min(760px,92vw)] overflow-auto rounded-xl border border-border2 bg-card p-6 text-fg backdrop:bg-black/80"
+      className={cn(
+        "m-auto max-h-[88vh] w-[min(760px,92vw)] overflow-auto rounded-xl border border-border2 bg-card p-6 text-fg backdrop:bg-black/80",
+        className
+      )}
     >
       {open && children}
       <button
