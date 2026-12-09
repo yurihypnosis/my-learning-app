@@ -155,11 +155,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     box-shadow: inset 2px 0 0 var(--primary);
   }
   .nav-item.active svg { opacity: 1; }
-  .nav-item .badge {
-    margin-left: auto; font-size: 12px; font-weight: 700;
-    background: var(--card2); padding: 1px 6px; border-radius: 999px;
-  }
-  .nav-item:not(.active) .badge { background: var(--card2); color: var(--muted2); }
 
   .sidebar-footer {
     margin-top: auto; border-top: 1px solid var(--border);
@@ -228,13 +223,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   .subject-menu-item.current { background: var(--card2); color: var(--fg); font-weight: 700; }
   .subject-menu-item .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
   .subject-menu-item .pct { margin-left: auto; font-size: 12px; color: var(--muted2); font-weight: 700; }
-
-  .avatar-top {
-    width: 36px; height: 36px; border-radius: 10px;
-    background: var(--card); border: 1px solid var(--border2);
-    display: flex; align-items: center; justify-content: center;
-    color: var(--muted); font-size: 13px; font-weight: 500; flex-shrink: 0;
-  }
 
   /* ---------- Cards ---------- */
   .card {
@@ -370,11 +358,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   }
   .pass-num small { font-size: 22px; color: var(--muted); margin-left: 2px; }
   .gauge-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 4px; }
-  .gauge { position: relative; width: 132px; height: 132px; }
-  .gauge svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-  .gauge-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .gauge-pct { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-  .gauge-tag { font-size: 12px; color: var(--muted2); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
   .gauge-foot { margin-top: 10px; font-size: 12px; color: var(--muted); text-align: center; }
 
   /* ---------- Table ---------- */
@@ -452,20 +435,11 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   .res-tag { width: 6px; height: 26px; border-radius: 4px; flex-shrink: 0; }
   .res-item .t { font-size: 12px; font-weight: 600; }
   .res-item .s { font-size: 12px; color: var(--muted2); }
-
-  .goal-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    text-align: center; padding: 22px 18px;
-  }
   .goal-illustration {
     width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 12px;
     background: var(--card2);
     display: flex; align-items: center; justify-content: center; border: 1px solid var(--border2);
   }
-  .goal-card h3 { margin: 0 0 6px; font-size: 14px; font-weight: 700; }
-  .goal-card p { margin: 0 0 16px; font-size: 12px; color: var(--muted); line-height: 1.6; }
-  .goal-card .btn-primary { width: 100%; }
 
   /* ---------- Catalog ---------- */
   .catalog-toolbar {
@@ -663,19 +637,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   .conf-row button:hover:not(:disabled) { border-color: var(--conf-color); }
   .conf-row button:disabled { opacity: 0.4; cursor: not-allowed; }
 
-  .result-banner {
-    border-radius: 13px; border: 1px solid; padding: 13px 16px; margin-bottom: 16px;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .result-banner .verdict { font-size: 14px; font-weight: 700; }
-
-  .explain-card { background: var(--card2); border: 1px solid var(--border); border-radius: 13px; padding: 17px; margin-bottom: 16px; }
-  .explain-card .lbl {
-    font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--muted2); margin-bottom: 5px;
-  }
-  .explain-card p { font-size: 12px; line-height: 1.8; color: var(--muted); margin: 0; }
-
   /* 解説中の図（explanation_data.viz）を専用カードで見せる。 */
   .figure-card { border: 1px solid var(--border); border-radius: 13px; overflow: hidden; background: var(--card); }
   .figure-head {
@@ -695,23 +656,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     overflow-x: auto;
   }
   .figure-canvas svg { width: 100%; max-width: 560px; height: auto; display: block; }
-
-  .lightbox-overlay {
-    position: fixed; inset: 0; background: rgba(8, 9, 12, 0.85);
-    display: flex; align-items: center; justify-content: center; z-index: 999; padding: 40px;
-  }
-  .lightbox-panel {
-    background: #141720; border: 1px solid var(--border); border-radius: 16px;
-    width: 100%; max-width: min(760px, 92vw); max-height: 88vh; overflow: auto;
-    padding: 28px; position: relative;
-  }
-  .lightbox-panel svg { width: 100%; height: auto; display: block; margin: 0 auto; }
-  .lightbox-close {
-    position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 8px;
-    border: 1px solid var(--border); background: var(--card2); color: var(--muted);
-    display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 15px; line-height: 1;
-  }
-  .lightbox-close:hover { color: var(--fg); border-color: var(--muted2); }
 
   .quiz-memo {
     width: 100%; resize: vertical; border: 1px solid var(--border); background: var(--card2);

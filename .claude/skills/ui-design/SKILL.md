@@ -23,7 +23,7 @@ description: この学習アプリの UI／画面／コンポーネント／ダ�
 
 - 🔥 炎・👑 王冠・🎯 などの**絵文字アイコン**を UI 部品に使う
 - **金グラデーションのメダル**、勲章棚をホームに並べる
-- ネオン発光（`box-shadow` で光らせる）、彩度マシマシの色
+- ネオン発光（`box-shadow` で光らせる）、グラデーション、彩度マシマシの色
 - 極太ウェイト（`font-weight:800`）の巨大数字 → カジノ感
 - チップ／ピル／バッジを画面中に散らす、`rounded` を全要素に
 - 1画面に指標を詰め込む（レベル＋XP＋ストリーク＋ノルマ＋カウントダウン＋バッジ…の全部盛り）
@@ -31,9 +31,9 @@ description: この学習アプリの UI／画面／コンポーネント／ダ�
 
 ## やること
 
-- **大きな数字は細ウェイト**（`font-weight:200〜300`）＋ `letter-spacing:-.03em` ＋ `font-variant-numeric:tabular-nums`。計器の静けさを出す
-- ラベルは小さく（11px前後）`letter-spacing:.16〜.22em; text-transform:uppercase; color:muted`
-- 罫線は極細のヘアライン（`rgba(255,255,255,.05〜.08)`）。ボックスで囲うより線1本で仕切る
+- **大きな数字は細ウェイト**（`font-weight:300`）＋ `letter-spacing:-.03em` ＋ `font-variant-numeric:tabular-nums`。計器の静けさを出す
+- ラベルは 12〜13px の通常表記で `color:muted`（極小の大文字ラベルは使わない）
+- 罫線は極細のヘアライン（`--color-border`）。ボックスで囲うより線1本で仕切る。カードで囲うのは操作できる塊だけ
 - **報酬 = 学習成果に連動**。数字が動く瞬間（合格確率 61→67 のカウントアップ、合格ライン突破）そのものがご褒美。派手なエフェクトは要らない
 - **まぐれ当たり（確信度3の正解）は加算しない** ── 既存ロジックの思想を全報酬設計へ拡張。「理解して正解した分だけ伸びる」
 - 意味のある達成のみ静かに祝う（「弱点を10問克服」を控えめな1行で）。棚に並べない
@@ -41,24 +41,36 @@ description: この学習アプリの UI／画面／コンポーネント／ダ�
 
 ## デザイントークン（`src/app/globals.css` の `@theme` が唯一の正）
 
-新しい色を勝手に増やさない。まずこの変数を使う。
+新しい色を勝手に増やさない。まずこの変数を使う。**hex の直書きはしない**（Tailwind の `text-muted` `border-border` `bg-card`、inline style は `var(--muted)` など）。
 
 | 用途 | 変数 / 値 |
 |---|---|
-| 地 | `--color-bg` `#0f1117` |
-| カード | `--color-card` `#1a1d27` / `--color-card2` `#141720` |
-| 罫線 | `--color-border` `#2a2f3f` / `--color-border2` `#3a4050` |
-| 文字 | `--color-fg` `#e8eaf0` / muted `--color-muted` `#8892a4` / faint `--color-muted2` `#555e70` |
-| アクセント | `--color-primary` `#3b82f6` / `--color-primary2` `#60a5fa` |
-| フォント | `--font-sans` = Noto Sans JP |
+| 地 | `--color-bg` `#13151a` |
+| カード | `--color-card` `#1a1d24` / `--color-card2` `#16181e` |
+| 罫線 | `--color-border` `#2a2e38` / `--color-border2` `#3a3f4c` |
+| 文字 | `--color-fg` `#e9ebf0` / muted `--color-muted` `#9aa1b0` / faint `--color-muted2` `#6a7283`（装飾専用・本文に使わない） / `--color-subtle` `#8d95a6` |
+| アクセント | `--color-primary` `#8fa8d4`（淡い藍）/ `--color-primary2` `#a9bde0`。塗りの上の文字は `--color-accent-ink` |
+| 意味色 | 合格圏 `--color-green` `#78b494` / 注意 `--color-amber` `#cdaa63` / 誤り `--color-red` `#cf7f7f` |
+| フォント | `--font-sans` = Noto Sans JP（`next/font`、weight 300/400/500/700） |
+| 角丸 | 面 12px / 小部品 8px の2種類（`--radius-lg/md` = 12、`--radius-sm` = 8） |
 
-- **アクセントは青1色に集中。** 大胆さを使うのは1画面1箇所だけ。
-- **セマンティック色はアクセントと別軸**で最小限に: 合格圏＝落ち着いた緑（`#6ab08d` 程度、彩度控えめ）、ギリギリ＝琥珀、危険＝赤。多用しない。
-- モックアップ（Artifact）では発光を落とし、緑もこの低彩度トーンを使うと計器らしくなる。
+- **アクセントは淡い藍1色。** 塗りのボタンは画面に1つだけ。
+- 意味色はアクセントと別軸で、色だけで状態を示さない（`StatusMark` のように記号＋文字を添える）。
+- `--color-orange` / `--color-purple` は旧装飾色で、リソースタグなど一部だけに残っている。新規には使わない。
+- 本文の最小サイズは 12px。タップ領域は 44px 以上（密な列だけ 36px）。
+
+## 共通部品（`src/shared/components/ui`）
+
+Button / Segmented（排他選択）/ Disclosure（折りたたみ、標準 `details`）/ List・ListRow（罫線区切り）/ StatusMark / Dialog（標準 `dialog`、フォーカストラップと Esc は標準任せ）。新しい画面はまずこれで組む。旧クラス `.pill-row` `.pill-select` `.filter-chip` は移行途中のものが残っている。
+
+## 図解（viz SVG）
+
+色は各問のデータに直書きされ、sanitizer は `class` / `style` を許可しない。図解の面（`.figure-canvas`、拡大ダイアログ）は固定の暗色 `#141720` のまま。周辺 UI の配色を変えても図解の面は変えない。
 
 ## 実装メモ
 
 - ダーク固定（`color-scheme: dark`、`html` に既定）。ライトテーマは無い。
+- 演習中は `useFocusMode(true)`（`app-shell.tsx`）でサイドバー等を隠す。モバイル（880px 以下）は下部タブバーで、横スクロールのナビは使わない。
 - スタイルは Tailwind v4 ユーティリティ＋動的値の inline `style`。トークンは Tailwind クラス（`bg-card` `text-muted` `border-border` 等）で参照できる。
 - 合格ライン軌道・到達度・XP・連続日数は **`answer_events` + `user_question_progress` から導出可能**。まず新テーブル無しで実装する（永続状態が要るのは「ストリークフリーズ」等の保険を入れる時だけ）。
 - 参照実装の素: `src/lib/quiz/readiness.ts`（`projectedAtExam` 等）、`stats.ts`（`masteryFromProgress` / `passProb`）、`log-client.tsx`（`calcStreak`）。
