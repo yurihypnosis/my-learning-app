@@ -20,16 +20,16 @@ test.describe('login edge cases', { tags: ['auth', 'edge'] }, () => {
   });
 
   test('submits with the Enter key from the password field', async ({ screen }) => {
-    await screen.getByPlaceholder('メールアドレス').fill('no-such-user@example.test');
-    await screen.getByPlaceholder('パスワード').fill('wrong-password-123');
-    await screen.getByPlaceholder('パスワード').press('Enter');
+    await screen.getByLabel('メールアドレス').fill('no-such-user@example.test');
+    await screen.getByLabel('パスワード').fill('wrong-password-123');
+    await screen.getByLabel('パスワード').press('Enter');
 
     await expect(screen.getByText(failure)).toBeVisible();
   });
 
   test.each(badEmails)('does not submit the malformed email "$email"', async ({ email }, { screen, browser }) => {
-    await screen.getByPlaceholder('メールアドレス').fill(email);
-    await screen.getByPlaceholder('パスワード').fill('some-password-123');
+    await screen.getByLabel('メールアドレス').fill(email);
+    await screen.getByLabel('パスワード').fill('some-password-123');
     await screen.getByRole('button', 'ログイン').tap();
 
     await expect(browser).toHaveURL('/login');
@@ -37,16 +37,16 @@ test.describe('login edge cases', { tags: ['auth', 'edge'] }, () => {
   });
 
   test('ignores spaces around the email and still reports a normal failure', async ({ screen }) => {
-    await screen.getByPlaceholder('メールアドレス').fill('  no-such-user@example.test  ');
-    await screen.getByPlaceholder('パスワード').fill('wrong-password-123');
+    await screen.getByLabel('メールアドレス').fill('  no-such-user@example.test  ');
+    await screen.getByLabel('パスワード').fill('wrong-password-123');
     await screen.getByRole('button', 'ログイン').tap();
 
     await expect(screen.getByText(failure)).toBeVisible();
   });
 
   test('handles a 300-character email without breaking the page', async ({ screen, browser }) => {
-    await screen.getByPlaceholder('メールアドレス').fill(`${'a'.repeat(280)}@example.test`);
-    await screen.getByPlaceholder('パスワード').fill('wrong-password-123');
+    await screen.getByLabel('メールアドレス').fill(`${'a'.repeat(280)}@example.test`);
+    await screen.getByLabel('パスワード').fill('wrong-password-123');
     await screen.getByRole('button', 'ログイン').tap();
 
     await expect(screen.getByText(failure)).toBeVisible();
@@ -54,8 +54,8 @@ test.describe('login edge cases', { tags: ['auth', 'edge'] }, () => {
   });
 
   test('treats an HTML/script payload in the password as plain input', async ({ screen, browser }) => {
-    await screen.getByPlaceholder('メールアドレス').fill('no-such-user@example.test');
-    await screen.getByPlaceholder('パスワード').fill('"><img src=x onerror=alert(1)><script>alert(1)</script>');
+    await screen.getByLabel('メールアドレス').fill('no-such-user@example.test');
+    await screen.getByLabel('パスワード').fill('"><img src=x onerror=alert(1)><script>alert(1)</script>');
     await screen.getByRole('button', 'ログイン').tap();
 
     await expect(screen.getByText(failure)).toBeVisible();
@@ -64,8 +64,8 @@ test.describe('login edge cases', { tags: ['auth', 'edge'] }, () => {
   });
 
   test('re-enables the submit button after a failed login', async ({ screen }) => {
-    await screen.getByPlaceholder('メールアドレス').fill('no-such-user@example.test');
-    await screen.getByPlaceholder('パスワード').fill('wrong-password-123');
+    await screen.getByLabel('メールアドレス').fill('no-such-user@example.test');
+    await screen.getByLabel('パスワード').fill('wrong-password-123');
     await screen.getByRole('button', 'ログイン').tap();
 
     await expect(screen.getByText(failure)).toBeVisible();
@@ -98,8 +98,8 @@ test.describe('login edge cases', { tags: ['auth', 'edge'] }, () => {
     await app.open('/login');
 
     await expect(screen.getByRole('heading', 'My Learning App')).toBeVisible();
-    await expect(screen.getByPlaceholder('メールアドレス')).toBeVisible();
-    await expect(screen.getByPlaceholder('パスワード')).toBeVisible();
+    await expect(screen.getByLabel('メールアドレス')).toBeVisible();
+    await expect(screen.getByLabel('パスワード')).toBeVisible();
     await expect(screen.getByRole('button', 'ログイン')).toBeVisible();
   });
 });
@@ -111,8 +111,8 @@ test.describe('register edge cases', { tags: ['auth', 'edge'] }, () => {
   });
 
   test.each(badEmails)('does not submit the malformed email "$email"', async ({ email }, { screen, browser }) => {
-    await screen.getByPlaceholder('メールアドレス').fill(email);
-    await screen.getByPlaceholder('パスワード（6文字以上）').fill('123456');
+    await screen.getByLabel('メールアドレス').fill(email);
+    await screen.getByLabel('パスワード').fill('123456');
     await screen.getByRole('button', '登録').tap();
 
     await expect(browser).toHaveURL('/register');
@@ -124,17 +124,17 @@ test.describe('register edge cases', { tags: ['auth', 'edge'] }, () => {
     { label: 'five full-width characters', password: 'あいうえお' },
     { label: 'two emoji', password: '😀😀' },
   ])('rejects $label as too short', async ({ password }, { screen }) => {
-    await screen.getByPlaceholder('メールアドレス').fill('qa-user@example.test');
-    await screen.getByPlaceholder('パスワード（6文字以上）').fill(password);
+    await screen.getByLabel('メールアドレス').fill('qa-user@example.test');
+    await screen.getByLabel('パスワード').fill(password);
     await screen.getByRole('button', '登録').tap();
 
     await expect(screen.getByText(tooShort)).toBeVisible();
   });
 
   test('rejects a short password submitted with the Enter key', async ({ screen }) => {
-    await screen.getByPlaceholder('メールアドレス').fill('qa-user@example.test');
-    await screen.getByPlaceholder('パスワード（6文字以上）').fill('abc');
-    await screen.getByPlaceholder('パスワード（6文字以上）').press('Enter');
+    await screen.getByLabel('メールアドレス').fill('qa-user@example.test');
+    await screen.getByLabel('パスワード').fill('abc');
+    await screen.getByLabel('パスワード').press('Enter');
 
     await expect(screen.getByText(tooShort)).toBeVisible();
   });

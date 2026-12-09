@@ -18,8 +18,8 @@ test.describe('login page', { tags: ['auth', 'smoke'] }, () => {
 
   test('shows the title, both fields and the submit button', async ({ screen }) => {
     await expect(screen.getByRole('heading', 'My Learning App')).toBeVisible();
-    await expect(screen.getByPlaceholder(labels.email)).toBeVisible();
-    await expect(screen.getByPlaceholder(labels.password)).toBeVisible();
+    await expect(screen.getByLabel(labels.email)).toBeVisible();
+    await expect(screen.getByLabel(labels.password)).toBeVisible();
     await expect(screen.getByRole('button', labels.submit)).toBeEnabled();
   });
 
@@ -32,7 +32,7 @@ test.describe('login page', { tags: ['auth', 'smoke'] }, () => {
   });
 
   test('does not submit when only the email is filled', async ({ screen, browser }) => {
-    await screen.getByPlaceholder(labels.email).fill('qa-user@example.test');
+    await screen.getByLabel(labels.email).fill('qa-user@example.test');
     await screen.getByRole('button', labels.submit).tap();
 
     await expect(browser).toHaveURL('/login');
@@ -40,14 +40,14 @@ test.describe('login page', { tags: ['auth', 'smoke'] }, () => {
   });
 
   test('shows a generic failure message for wrong credentials', async ({ screen, browser }) => {
-    await screen.getByPlaceholder(labels.email).fill('no-such-user@example.test');
-    await screen.getByPlaceholder(labels.password).fill('wrong-password-123');
+    await screen.getByLabel(labels.email).fill('no-such-user@example.test');
+    await screen.getByLabel(labels.password).fill('wrong-password-123');
     await screen.getByRole('button', labels.submit).tap();
 
     await expect(screen.getByText(labels.failure)).toBeVisible();
     await expect(browser).toHaveURL('/login');
     // 失敗後も入力済みのメールアドレスは消えない
-    await expect(screen.getByPlaceholder(labels.email)).toHaveValue('no-such-user@example.test');
+    await expect(screen.getByLabel(labels.email)).toHaveValue('no-such-user@example.test');
   });
 
   test('links to the register page', async ({ screen, browser }) => {
@@ -61,7 +61,7 @@ test.describe('login page', { tags: ['auth', 'smoke'] }, () => {
 test.describe('register page', { tags: ['auth'] }, () => {
   const labels = {
     email: 'メールアドレス',
-    password: 'パスワード（6文字以上）',
+    password: 'パスワード',
     submit: '登録',
     tooShort: 'パスワードは6文字以上にしてください。',
   };
@@ -73,8 +73,8 @@ test.describe('register page', { tags: ['auth'] }, () => {
 
   test('shows the title, both fields and the submit button', async ({ screen }) => {
     await expect(screen.getByRole('heading', '新規登録')).toBeVisible();
-    await expect(screen.getByPlaceholder(labels.email)).toBeVisible();
-    await expect(screen.getByPlaceholder(labels.password)).toBeVisible();
+    await expect(screen.getByLabel(labels.email)).toBeVisible();
+    await expect(screen.getByLabel(labels.password)).toBeVisible();
     await expect(screen.getByRole('button', labels.submit)).toBeEnabled();
   });
 
@@ -85,8 +85,8 @@ test.describe('register page', { tags: ['auth'] }, () => {
   ])(
     'rejects a $length-character password before calling the server',
     async ({ password }, { screen, browser }) => {
-      await screen.getByPlaceholder(labels.email).fill('qa-user@example.test');
-      await screen.getByPlaceholder(labels.password).fill(password);
+      await screen.getByLabel(labels.email).fill('qa-user@example.test');
+      await screen.getByLabel(labels.password).fill(password);
       await screen.getByRole('button', labels.submit).tap();
 
       await expect(screen.getByText(labels.tooShort)).toBeVisible();
