@@ -22,6 +22,7 @@ interface Chrome {
   setHeader: (title: string, sub: string, nav: string) => void;
   subject: { slug: string; name: string } | null;
   setSubject: (s: { slug: string; name: string } | null) => void;
+  setFocus: (on: boolean) => void;
 }
 
 const ChromeContext = createContext<Chrome | null>(null);
@@ -37,6 +38,16 @@ export function usePageHeader(title: string, sub = "", nav = "") {
   useEffect(() => {
     setHeader?.(title, sub, nav);
   }, [setHeader, title, sub, nav]);
+}
+
+/** true の間、サイドバー・トップバー・タブバーを隠して画面を1つに集中させる（演習中など）。 */
+export function useFocusMode(on: boolean) {
+  const ctx = useContext(ChromeContext);
+  const setFocus = ctx?.setFocus;
+  useEffect(() => {
+    setFocus?.(on);
+    return () => setFocus?.(false);
+  }, [setFocus, on]);
 }
 
 /** トップバーの問題集スイッチャに、いま開いている問題集を伝える。 */
@@ -226,6 +237,7 @@ export function AppShell({
   const [subject, setSubject] = useState<{ slug: string; name: string } | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const [focus, setFocus] = useState(false);
 
   const setHeader = useCallback((t: string, s: string, nav: string) => {
     setTitle(t);
@@ -234,7 +246,7 @@ export function AppShell({
   }, []);
 
   const chrome = useMemo<Chrome>(
-    () => ({ title, sub, setHeader, subject, setSubject }),
+    () => ({ title, sub, setHeader, subject, setSubject, setFocus }),
     [title, sub, setHeader, subject]
   );
 
@@ -289,7 +301,7 @@ export function AppShell({
 
   return (
     <ChromeContext.Provider value={chrome}>
-      <div className="shell">
+      <div className={`shell ${focus ? "focus-mode" : ""}`}>
         <aside className="sidebar">
           <div className="brand">
             <div className="brand-mark">学</div>

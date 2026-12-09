@@ -222,7 +222,10 @@ export function useQuizSession({
   // 苦手問題など、指定した問題だけを復習するセッションを開始（選択肢はシャッフル）
   const startReview = (qs: QuizQuestion[]) => enterQuiz(qs, true);
 
-  const submitAnswer = () => {
+  // level を渡すと、その確信度で回答を確定する（確信度ボタン1回で完了する導線用）。
+  // 渡さなければ、選択済みの確信度（state.confidence）を使う。
+  const submitAnswer = (level?: number) => {
+    const confidence = level ?? state.confidence;
     if (answered || confidence === null) return;
     const q = deck[idx];
     const cur = getProgress(progressMap, q.id);
@@ -238,6 +241,7 @@ export function useQuizSession({
         ? { correct_count: cur.correct_count + 1, consecutive_correct: magure ? 0 : cur.consecutive_correct + 1, last_is_correct: true, last_answered_at: nowIso, last_confidence: confidence }
         : { wrong_count: cur.wrong_count + 1, consecutive_correct: 0, last_is_correct: false, last_answered_at: nowIso, last_confidence: confidence };
       const partial: Partial<Progress> = { ...base, ...fsrsFields(cur, isCorrect, confidence, Date.now()) };
+      dispatch({ type: "SET_CONFIDENCE", level: confidence });
       dispatch({
         type: "ANSWER",
         result: { id: q.id, correct: isCorrect, confidence, category: q.category_name, color: q.category_color },
@@ -254,6 +258,7 @@ export function useQuizSession({
         ? { correct_count: cur.correct_count + 1, consecutive_correct: magure ? 0 : cur.consecutive_correct + 1, last_is_correct: true, last_selected_index: selectedOrig, last_answered_at: nowIso, last_confidence: confidence }
         : { wrong_count: cur.wrong_count + 1, consecutive_correct: 0, last_is_correct: false, last_selected_index: selectedOrig, last_answered_at: nowIso, last_confidence: confidence };
       const partial: Partial<Progress> = { ...base, ...fsrsFields(cur, isCorrect, confidence, Date.now()) };
+      dispatch({ type: "SET_CONFIDENCE", level: confidence });
       dispatch({
         type: "ANSWER",
         result: { id: q.id, correct: isCorrect, confidence, category: q.category_name, color: q.category_color },
