@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { usePageHeader } from "@/shared/components/app-shell";
 import type { ComparisonGroup, TermEntry } from "@/features/g-kentei-cheatsheet/lib/types";
 
 interface RelatedNote {
@@ -176,6 +177,7 @@ export function CheatsheetScreen({
   terms: TermEntry[];
   comparisons: ComparisonGroup[];
 }) {
+  usePageHeader("G検定 チートシート", "用語と比較をすぐ引ける", "/g-kentei/cheatsheet");
   const [query, setQuery] = useState("");
   const [activeCategories, setActiveCategories] = useState<Set<string>>(new Set());
 
