@@ -24,6 +24,7 @@ description: この学習アプリの問題集に問題・解説を追加/修正
 | Linuxの教科書（図解ドリル） | `question-authoring-linux` |
 | KCNA (Kubernetes and Cloud Native Associate) | `question-authoring-kcna` |
 | テストピラミッド（層の責務と手法の思想・資格なし） | `question-authoring-test-pyramid` |
+| toCプロダクトのデータ分析（効果測定と品質確認・資格なし） | `question-authoring-product-analytics` |
 
 新しい試験を足すときは、既存の試験別スキルを雛形にして 1 枚追加する。
 
