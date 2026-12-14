@@ -1,6 +1,6 @@
 ---
 name: question-authoring-product-analytics
-description: toCプロダクトのデータ分析の教養ドリル（slug product-analytics、資格試験に紐づかない）に問題・解説を追加/修正するときのルール（指標設計、イベント計測、ファネルとリテンション、A/Bテストの設計と読み方、実験できないときの効果測定、リリース品質の監視、異常検知、計測のテストの9カテゴリ、第1弾60問の設計書）。「データ分析の問題を追加して」「A/Bテストの問題を足して」「効果測定の問題集を作って」で使う。共通ルールは question-authoring スキルにある。
+description: toCプロダクトのデータ分析の教養ドリル（slug product-analytics、資格試験に紐づかない）に問題・解説を追加/修正するときのルール（指標設計、イベント計測、ファネルとリテンション、A/Bテストの設計と読み方、実験できないときの効果測定、リリース品質の監視、異常検知、計測のテストの9カテゴリ、第1弾と第2弾の設計書）。「データ分析の問題を追加して」「A/Bテストの問題を足して」「効果測定の問題集を作って」で使う。共通ルールは question-authoring スキルにある。
 ---
 
 # toCプロダクトのデータ分析（効果測定と品質確認のドリル）
@@ -29,12 +29,13 @@ description: toCプロダクトのデータ分析の教養ドリル（slug produ
 | slug | 名前 | 状態 |
 |---|---|---|
 | `product-analytics` | toCプロダクトのデータ分析の教科書 | 第1弾（科目とカテゴリは `00153_create_product_analytics.sql`、問題は `00154_seed_product_analytics.sql`） |
+| `product-analytics-b` | toCプロダクトのデータ分析の教科書 Set B | 第2弾（`00155_create_product_analytics_b.sql`、`00156_seed_product_analytics_b.sql`） |
 
-新しいセットは `product-analytics-b` から。教科書の本文は外部の読み物ページで、アプリの「教科書・リソース」に利用者がリンクを登録する。
+新しいセットは `product-analytics-c` から。カテゴリと配分は第1弾と同じにし、既存のセットと論点を重ねない（書く前に既存の問題文を読む）。`-b` などの接尾辞で同じ教科書リンクを共有する。教科書の本文は外部の読み物ページで、アプリの「教科書・リソース」に利用者がリンクを登録する。
 
 ## source_ref
 
-`product-analytics-q<N>` — **ゼロ埋めしない**（第2弾は `product-analytics-b-q1`）。
+`product-analytics-q<N>`、`product-analytics-b-q<N>` — **ゼロ埋めしない**（第3弾は `product-analytics-c-q1`）。
 
 ## カテゴリ名（完全一致で JOIN）
 
